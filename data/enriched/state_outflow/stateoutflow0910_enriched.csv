@@ -1,7 +1,7 @@
 y2_state,y2_state_name,y2_statefips,y1_statefips,y1_state,y1_state_name,n1,n2,AGI
-US+FO,Total Migration-US and Foreign,96,00,,,2940155,5475457,133354535
-US,Total Migration-US,97,00,,,2836418,5282519,128371628
-FO,Total Migration-Foreign,98,00,,,103737,192938,4982907
+US+FO,Total Migration-US and Foreign,96,00,US,United States,2940155,5475457,133354535
+US,Total Migration-US,97,00,US,United States,2836418,5282519,128371628
+FO,Total Migration-Foreign,98,00,US,United States,103737,192938,4982907
 US+FO,Total Migration-US and Foreign,96,01,AL,Alabama,40170,81092,1575806
 US,Total Migration-US,97,01,AL,Alabama,39098,78900,1530544
 FO,Total Migration-Foreign,98,01,AL,Alabama,1072,2192,45262

@@ -1,9 +1,9 @@
 y2_state,y2_state_name,y2_statefips,y2_countyfips,y2_county_name,y1_statefips,y1_countyfips,y1_state,y1_state_name,y1_county_name,n1,n2,AGI
-,,00,000,Total (State Aggregate),96,000,US,Total Migration-US and Foreign,Total (State Aggregate),6866404,12766782,288004248
-,,00,000,Total (State Aggregate),97,000,US,Total Migration-US,Total (State Aggregate),6781845,12588314,283876365
-,,00,000,Total (State Aggregate),97,001,US,Total Migration-US,Total (Same State),3945427,7305795,155504737
-,,00,000,Total (State Aggregate),97,003,US,Total Migration-US,Total (Different State),2836418,5282519,128371628
-,,00,000,Total (State Aggregate),98,000,US,Total Migration-Foreign,Total (State Aggregate),84559,178468,4127883
+US,United States,00,000,Total (State Aggregate),96,000,US,Total Migration-US and Foreign,Total (State Aggregate),6866404,12766782,288004248
+US,United States,00,000,Total (State Aggregate),97,000,US,Total Migration-US,Total (State Aggregate),6781845,12588314,283876365
+US,United States,00,000,Total (State Aggregate),97,001,US,Total Migration-US,Total (Same State),3945427,7305795,155504737
+US,United States,00,000,Total (State Aggregate),97,003,US,Total Migration-US,Total (Different State),2836418,5282519,128371628
+US,United States,00,000,Total (State Aggregate),98,000,US,Total Migration-Foreign,Total (State Aggregate),84559,178468,4127883
 AL,Alabama,01,000,Total (State Aggregate),96,000,AL,Total Migration-US and Foreign,Total (State Aggregate),96888,200326,3576802
 AL,Alabama,01,000,Total (State Aggregate),97,000,AL,Total Migration-US,Total (State Aggregate),95961,198074,3533654
 AL,Alabama,01,000,Total (State Aggregate),97,001,AL,Total Migration-US,Total (Same State),54261,110931,1815385
@@ -2141,7 +2141,7 @@ AK,Alaska,02,020,Anchorage Municipality,04,013,AZ,Arizona,Maricopa County,111,19
 AK,Alaska,02,020,Anchorage Municipality,02,110,AK,Alaska,Juneau City and Borough,108,183,5862
 AK,Alaska,02,020,Anchorage Municipality,02,150,AK,Alaska,Kodiak Island Borough,95,173,3144
 AK,Alaska,02,020,Anchorage Municipality,53,053,WA,Washington,Pierce County,84,199,2921
-AK,Alaska,02,020,Anchorage Municipality,02,261,AK,Alaska,Valdez Cordova Census Area,82,149,5586
+AK,Alaska,02,020,Anchorage Municipality,02,261,AK,Alaska,Valdez-Cordova Census Area,82,149,5586
 AK,Alaska,02,020,Anchorage Municipality,08,041,CO,Colorado,El Paso County,79,186,3135
 AK,Alaska,02,020,Anchorage Municipality,06,073,CA,California,San Diego County,77,130,3718
 AK,Alaska,02,020,Anchorage Municipality,48,201,TX,Texas,Harris County,77,170,12385
@@ -2154,7 +2154,7 @@ AK,Alaska,02,020,Anchorage Municipality,02,180,AK,Alaska,Nome Census Area,57,110
 AK,Alaska,02,020,Anchorage Municipality,02,185,AK,Alaska,North Slope Borough,57,98,2733
 AK,Alaska,02,020,Anchorage Municipality,02,016,AK,Alaska,Aleutians West Census Area,55,92,1511
 AK,Alaska,02,020,Anchorage Municipality,37,051,NC,North Carolina,Cumberland County,55,141,1800
-AK,Alaska,02,020,Anchorage Municipality,02,270,AK,Alaska,Wade Hampton Census Area,53,103,1107
+AK,Alaska,02,020,Anchorage Municipality,02,158,AK,Alaska,Kusilvak Census Area,53,103,1107
 AK,Alaska,02,020,Anchorage Municipality,12,091,FL,Florida,Okaloosa County,51,118,2427
 AK,Alaska,02,020,Anchorage Municipality,48,027,TX,Texas,Bell County,49,132,1876
 AK,Alaska,02,020,Anchorage Municipality,06,065,CA,California,Riverside County,48,99,1887
@@ -2340,7 +2340,7 @@ AK,Alaska,02,050,Bethel Census Area,97,003,AK,Total Migration-US,Total (Differen
 AK,Alaska,02,050,Bethel Census Area,98,000,AK,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
 AK,Alaska,02,050,Bethel Census Area,02,050,AK,Alaska,Non-migrants,4754,12290,189776
 AK,Alaska,02,050,Bethel Census Area,02,020,AK,Alaska,Anchorage Municipality,77,136,2181
-AK,Alaska,02,050,Bethel Census Area,02,270,AK,Alaska,Wade Hampton Census Area,32,73,804
+AK,Alaska,02,050,Bethel Census Area,02,158,AK,Alaska,Kusilvak Census Area,32,73,804
 AK,Alaska,02,050,Bethel Census Area,02,170,AK,Alaska,Matanuska-Susitna Borough,16,27,552
 AK,Alaska,02,050,Bethel Census Area,02,090,AK,Alaska,Fairbanks North Star Borough,13,22,586
 AK,Alaska,02,050,Bethel Census Area,02,122,AK,Alaska,Kenai Peninsula Borough,10,20,493
@@ -2398,7 +2398,7 @@ AK,Alaska,02,090,Fairbanks North Star Borough,13,215,GA,Georgia,Muscogee County,
 AK,Alaska,02,090,Fairbanks North Star Borough,01,031,AL,Alabama,Coffee County,27,56,1512
 AK,Alaska,02,090,Fairbanks North Star Borough,48,201,TX,Texas,Harris County,27,49,712
 AK,Alaska,02,090,Fairbanks North Star Borough,01,045,AL,Alabama,Dale County,26,82,1243
-AK,Alaska,02,090,Fairbanks North Star Borough,02,261,AK,Alaska,Valdez Cordova Census Area,26,41,1287
+AK,Alaska,02,090,Fairbanks North Star Borough,02,261,AK,Alaska,Valdez-Cordova Census Area,26,41,1287
 AK,Alaska,02,090,Fairbanks North Star Borough,04,019,AZ,Arizona,Pima County,26,49,1245
 AK,Alaska,02,090,Fairbanks North Star Borough,15,003,HI,Hawaii,Honolulu County,25,56,850
 AK,Alaska,02,090,Fairbanks North Star Borough,37,051,NC,North Carolina,Cumberland County,25,61,820
@@ -2419,7 +2419,7 @@ AK,Alaska,02,090,Fairbanks North Star Borough,48,439,TX,Texas,Tarrant County,17,
 AK,Alaska,02,090,Fairbanks North Star Borough,51,700,VA,Virginia,Newport News city,17,49,705
 AK,Alaska,02,090,Fairbanks North Star Borough,53,067,WA,Washington,Thurston County,17,41,1184
 AK,Alaska,02,090,Fairbanks North Star Borough,02,185,AK,Alaska,North Slope Borough,16,29,889
-AK,Alaska,02,090,Fairbanks North Star Borough,02,270,AK,Alaska,Wade Hampton Census Area,16,41,561
+AK,Alaska,02,090,Fairbanks North Star Borough,02,158,AK,Alaska,Kusilvak Census Area,16,41,561
 AK,Alaska,02,090,Fairbanks North Star Borough,06,059,CA,California,Orange County,15,27,529
 AK,Alaska,02,090,Fairbanks North Star Borough,41,051,OR,Oregon,Multnomah County,15,37,521
 AK,Alaska,02,090,Fairbanks North Star Borough,02,130,AK,Alaska,Ketchikan Gateway Borough,14,17,321
@@ -2520,7 +2520,7 @@ AK,Alaska,02,122,Kenai Peninsula Borough,02,050,AK,Alaska,Bethel Census Area,18,
 AK,Alaska,02,122,Kenai Peninsula Borough,04,013,AZ,Arizona,Maricopa County,18,38,574
 AK,Alaska,02,122,Kenai Peninsula Borough,02,110,AK,Alaska,Juneau City and Borough,17,31,731
 AK,Alaska,02,122,Kenai Peninsula Borough,06,073,CA,California,San Diego County,16,20,672
-AK,Alaska,02,122,Kenai Peninsula Borough,02,261,AK,Alaska,Valdez Cordova Census Area,14,26,494
+AK,Alaska,02,122,Kenai Peninsula Borough,02,261,AK,Alaska,Valdez-Cordova Census Area,14,26,494
 AK,Alaska,02,122,Kenai Peninsula Borough,32,003,NV,Nevada,Clark County,13,24,320
 AK,Alaska,02,122,Kenai Peninsula Borough,41,051,OR,Oregon,Multnomah County,13,18,298
 AK,Alaska,02,122,Kenai Peninsula Borough,41,017,OR,Oregon,Deschutes County,11,18,341
@@ -2586,7 +2586,7 @@ AK,Alaska,02,170,Matanuska-Susitna Borough,02,170,AK,Alaska,Non-migrants,27535,6
 AK,Alaska,02,170,Matanuska-Susitna Borough,02,020,AK,Alaska,Anchorage Municipality,1113,2259,58088
 AK,Alaska,02,170,Matanuska-Susitna Borough,02,122,AK,Alaska,Kenai Peninsula Borough,94,196,3954
 AK,Alaska,02,170,Matanuska-Susitna Borough,02,090,AK,Alaska,Fairbanks North Star Borough,69,143,3755
-AK,Alaska,02,170,Matanuska-Susitna Borough,02,261,AK,Alaska,Valdez Cordova Census Area,25,54,1752
+AK,Alaska,02,170,Matanuska-Susitna Borough,02,261,AK,Alaska,Valdez-Cordova Census Area,25,54,1752
 AK,Alaska,02,170,Matanuska-Susitna Borough,04,013,AZ,Arizona,Maricopa County,25,52,800
 AK,Alaska,02,170,Matanuska-Susitna Borough,02,050,AK,Alaska,Bethel Census Area,23,38,1204
 AK,Alaska,02,170,Matanuska-Susitna Borough,02,110,AK,Alaska,Juneau City and Borough,22,46,1323
@@ -2601,7 +2601,7 @@ AK,Alaska,02,170,Matanuska-Susitna Borough,53,053,WA,Washington,Pierce County,16
 AK,Alaska,02,170,Matanuska-Susitna Borough,16,001,ID,Idaho,Ada County,15,32,446
 AK,Alaska,02,170,Matanuska-Susitna Borough,02,185,AK,Alaska,North Slope Borough,14,27,685
 AK,Alaska,02,170,Matanuska-Susitna Borough,53,063,WA,Washington,Spokane County,14,25,492
-AK,Alaska,02,170,Matanuska-Susitna Borough,02,270,AK,Alaska,Wade Hampton Census Area,13,24,372
+AK,Alaska,02,170,Matanuska-Susitna Borough,02,158,AK,Alaska,Kusilvak Census Area,13,24,372
 AK,Alaska,02,170,Matanuska-Susitna Borough,06,073,CA,California,San Diego County,13,22,394
 AK,Alaska,02,170,Matanuska-Susitna Borough,08,041,CO,Colorado,El Paso County,13,31,429
 AK,Alaska,02,170,Matanuska-Susitna Borough,06,067,CA,California,Sacramento County,12,19,380
@@ -2666,12 +2666,12 @@ AK,Alaska,02,198,Prince of Wales-Hyder Census Area,53,033,WA,Washington,King Cou
 AK,Alaska,02,198,Prince of Wales-Hyder Census Area,02,020,AK,Alaska,Anchorage Municipality,10,19,453
 AK,Alaska,02,198,Prince of Wales-Hyder Census Area,58,000,SS,,Total (State Aggregate),29,59,1348
 AK,Alaska,02,198,Prince of Wales-Hyder Census Area,59,000,DS,,Total (State Aggregate),70,148,3587
-,,02,201,,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),-1,-1,-1
-,,02,201,,97,000,AK,Total Migration-US,Total (State Aggregate),-1,-1,-1
-,,02,201,,97,001,AK,Total Migration-US,Total (Same State),-1,-1,-1
-,,02,201,,97,003,AK,Total Migration-US,Total (Different State),-1,-1,-1
-,,02,201,,98,000,AK,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
-,,02,201,,02,201,AK,Alaska,Non-migrants,-1,-1,-1
+AK,Alaska,02,201,Prince of Wales-Outer Ketchikan Census Area,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),-1,-1,-1
+AK,Alaska,02,201,Prince of Wales-Outer Ketchikan Census Area,97,000,AK,Total Migration-US,Total (State Aggregate),-1,-1,-1
+AK,Alaska,02,201,Prince of Wales-Outer Ketchikan Census Area,97,001,AK,Total Migration-US,Total (Same State),-1,-1,-1
+AK,Alaska,02,201,Prince of Wales-Outer Ketchikan Census Area,97,003,AK,Total Migration-US,Total (Different State),-1,-1,-1
+AK,Alaska,02,201,Prince of Wales-Outer Ketchikan Census Area,98,000,AK,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
+AK,Alaska,02,201,Prince of Wales-Outer Ketchikan Census Area,02,201,AK,Alaska,Non-migrants,-1,-1,-1
 AK,Alaska,02,220,Sitka City and Borough,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),297,523,11088
 AK,Alaska,02,220,Sitka City and Borough,97,000,AK,Total Migration-US,Total (State Aggregate),287,506,10822
 AK,Alaska,02,220,Sitka City and Borough,97,001,AK,Total Migration-US,Total (Same State),78,145,3541
@@ -2704,35 +2704,35 @@ AK,Alaska,02,240,Southeast Fairbanks Census Area,02,240,AK,Alaska,Non-migrants,2
 AK,Alaska,02,240,Southeast Fairbanks Census Area,02,090,AK,Alaska,Fairbanks North Star Borough,52,114,2248
 AK,Alaska,02,240,Southeast Fairbanks Census Area,02,020,AK,Alaska,Anchorage Municipality,31,57,1520
 AK,Alaska,02,240,Southeast Fairbanks Census Area,02,170,AK,Alaska,Matanuska-Susitna Borough,12,25,307
-AK,Alaska,02,240,Southeast Fairbanks Census Area,02,261,AK,Alaska,Valdez Cordova Census Area,10,19,593
+AK,Alaska,02,240,Southeast Fairbanks Census Area,02,261,AK,Alaska,Valdez-Cordova Census Area,10,19,593
 AK,Alaska,02,240,Southeast Fairbanks Census Area,58,000,SS,,Total (State Aggregate),20,35,1184
 AK,Alaska,02,240,Southeast Fairbanks Census Area,59,000,DS,,Total (State Aggregate),143,328,7140
 AK,Alaska,02,240,Southeast Fairbanks Census Area,57,009,FR,Foreign,Aggregate (county 9),13,37,274
-,,02,261,,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),396,712,16681
-,,02,261,,97,000,AK,Total Migration-US,Total (State Aggregate),396,712,16681
-,,02,261,,97,001,AK,Total Migration-US,Total (Same State),147,276,7003
-,,02,261,,97,003,AK,Total Migration-US,Total (Different State),249,436,9678
-,,02,261,,98,000,AK,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
-,,02,261,,02,261,AK,Alaska,Non-migrants,3411,7079,225733
-,,02,261,,02,020,AK,Alaska,Anchorage Municipality,62,100,2844
-,,02,261,,02,090,AK,Alaska,Fairbanks North Star Borough,27,54,1068
-,,02,261,,02,170,AK,Alaska,Matanuska-Susitna Borough,16,29,767
-,,02,261,,58,000,SS,,Total (State Aggregate),42,93,2324
-,,02,261,,59,000,DS,,Total (State Aggregate),249,436,9678
-,,02,261,,59,001,DS,,Other Flows - Northeast,16,32,988
-,,02,261,,59,003,DS,,Other Flows - Midwest,34,48,1377
-,,02,261,,59,005,DS,,Other Flows - South,67,136,2785
-,,02,261,,59,007,DS,,Other Flows - West,132,220,4528
-,,02,270,,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),117,241,3230
-,,02,270,,97,000,AK,Total Migration-US,Total (State Aggregate),117,241,3230
-,,02,270,,97,001,AK,Total Migration-US,Total (Same State),78,173,1777
-,,02,270,,97,003,AK,Total Migration-US,Total (Different State),39,68,1452
-,,02,270,,98,000,AK,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
-,,02,270,,02,270,AK,Alaska,Non-migrants,1925,5416,49623
-,,02,270,,02,050,AK,Alaska,Bethel Census Area,30,82,813
-,,02,270,,02,020,AK,Alaska,Anchorage Municipality,29,59,515
-,,02,270,,58,000,SS,,Total (State Aggregate),19,32,449
-,,02,270,,59,000,DS,,Total (State Aggregate),39,68,1452
+AK,Alaska,02,261,Valdez-Cordova Census Area,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),396,712,16681
+AK,Alaska,02,261,Valdez-Cordova Census Area,97,000,AK,Total Migration-US,Total (State Aggregate),396,712,16681
+AK,Alaska,02,261,Valdez-Cordova Census Area,97,001,AK,Total Migration-US,Total (Same State),147,276,7003
+AK,Alaska,02,261,Valdez-Cordova Census Area,97,003,AK,Total Migration-US,Total (Different State),249,436,9678
+AK,Alaska,02,261,Valdez-Cordova Census Area,98,000,AK,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
+AK,Alaska,02,261,Valdez-Cordova Census Area,02,261,AK,Alaska,Non-migrants,3411,7079,225733
+AK,Alaska,02,261,Valdez-Cordova Census Area,02,020,AK,Alaska,Anchorage Municipality,62,100,2844
+AK,Alaska,02,261,Valdez-Cordova Census Area,02,090,AK,Alaska,Fairbanks North Star Borough,27,54,1068
+AK,Alaska,02,261,Valdez-Cordova Census Area,02,170,AK,Alaska,Matanuska-Susitna Borough,16,29,767
+AK,Alaska,02,261,Valdez-Cordova Census Area,58,000,SS,,Total (State Aggregate),42,93,2324
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,000,DS,,Total (State Aggregate),249,436,9678
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,001,DS,,Other Flows - Northeast,16,32,988
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,003,DS,,Other Flows - Midwest,34,48,1377
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,005,DS,,Other Flows - South,67,136,2785
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,007,DS,,Other Flows - West,132,220,4528
+AK,Alaska,02,158,Kusilvak Census Area,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),117,241,3230
+AK,Alaska,02,158,Kusilvak Census Area,97,000,AK,Total Migration-US,Total (State Aggregate),117,241,3230
+AK,Alaska,02,158,Kusilvak Census Area,97,001,AK,Total Migration-US,Total (Same State),78,173,1777
+AK,Alaska,02,158,Kusilvak Census Area,97,003,AK,Total Migration-US,Total (Different State),39,68,1452
+AK,Alaska,02,158,Kusilvak Census Area,98,000,AK,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
+AK,Alaska,02,158,Kusilvak Census Area,02,158,AK,Alaska,Non-migrants,1925,5416,49623
+AK,Alaska,02,158,Kusilvak Census Area,02,050,AK,Alaska,Bethel Census Area,30,82,813
+AK,Alaska,02,158,Kusilvak Census Area,02,020,AK,Alaska,Anchorage Municipality,29,59,515
+AK,Alaska,02,158,Kusilvak Census Area,58,000,SS,,Total (State Aggregate),19,32,449
+AK,Alaska,02,158,Kusilvak Census Area,59,000,DS,,Total (State Aggregate),39,68,1452
 AK,Alaska,02,275,Wrangell City and Borough,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),72,115,2135
 AK,Alaska,02,275,Wrangell City and Borough,97,000,AK,Total Migration-US,Total (State Aggregate),72,115,2135
 AK,Alaska,02,275,Wrangell City and Borough,97,001,AK,Total Migration-US,Total (Same State),26,41,863
@@ -2741,12 +2741,12 @@ AK,Alaska,02,275,Wrangell City and Borough,98,000,AK,Total Migration-Foreign,Tot
 AK,Alaska,02,275,Wrangell City and Borough,02,275,AK,Alaska,Non-migrants,815,1607,36265
 AK,Alaska,02,275,Wrangell City and Borough,58,000,SS,,Total (State Aggregate),26,41,863
 AK,Alaska,02,275,Wrangell City and Borough,59,000,DS,,Total (State Aggregate),46,74,1273
-,,02,280,,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),-1,-1,-1
-,,02,280,,97,000,AK,Total Migration-US,Total (State Aggregate),-1,-1,-1
-,,02,280,,97,001,AK,Total Migration-US,Total (Same State),-1,-1,-1
-,,02,280,,97,003,AK,Total Migration-US,Total (Different State),-1,-1,-1
-,,02,280,,98,000,AK,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
-,,02,280,,02,280,AK,Alaska,Non-migrants,-1,-1,-1
+AK,Alaska,02,280,Wrangell-Petersburg Census Area,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),-1,-1,-1
+AK,Alaska,02,280,Wrangell-Petersburg Census Area,97,000,AK,Total Migration-US,Total (State Aggregate),-1,-1,-1
+AK,Alaska,02,280,Wrangell-Petersburg Census Area,97,001,AK,Total Migration-US,Total (Same State),-1,-1,-1
+AK,Alaska,02,280,Wrangell-Petersburg Census Area,97,003,AK,Total Migration-US,Total (Different State),-1,-1,-1
+AK,Alaska,02,280,Wrangell-Petersburg Census Area,98,000,AK,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
+AK,Alaska,02,280,Wrangell-Petersburg Census Area,02,280,AK,Alaska,Non-migrants,-1,-1,-1
 AK,Alaska,02,282,Yakutat City and Borough,96,000,AK,Total Migration-US and Foreign,Total (State Aggregate),21,32,776
 AK,Alaska,02,282,Yakutat City and Borough,97,000,AK,Total Migration-US,Total (State Aggregate),21,32,776
 AK,Alaska,02,282,Yakutat City and Borough,97,001,AK,Total Migration-US,Total (Same State),-1,-1,-1
@@ -59152,7 +59152,7 @@ NE,Nebraska,31,161,Sheridan County,97,003,NE,Total Migration-US,Total (Different
 NE,Nebraska,31,161,Sheridan County,98,000,NE,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
 NE,Nebraska,31,161,Sheridan County,31,161,NE,Nebraska,Non-migrants,1962,4234,74982
 NE,Nebraska,31,161,Sheridan County,31,045,NE,Nebraska,Dawes County,14,27,317
-NE,Nebraska,31,161,Sheridan County,46,113,SD,South Dakota,Shannon County,14,49,362
+NE,Nebraska,31,161,Sheridan County,46,102,SD,South Dakota,Oglala Lakota County,14,49,362
 NE,Nebraska,31,161,Sheridan County,58,000,SS,,Total (State Aggregate),31,62,907
 NE,Nebraska,31,161,Sheridan County,59,000,DS,,Total (State Aggregate),57,117,1408
 NE,Nebraska,31,163,Sherman County,96,000,NE,Total Migration-US and Foreign,Total (State Aggregate),81,161,2575
@@ -85987,7 +85987,7 @@ SD,South Dakota,46,103,Pennington County,46,093,SD,South Dakota,Meade County,656
 SD,South Dakota,46,103,Pennington County,46,081,SD,South Dakota,Lawrence County,121,173,3863
 SD,South Dakota,46,103,Pennington County,46,099,SD,South Dakota,Minnehaha County,116,208,4029
 SD,South Dakota,46,103,Pennington County,46,033,SD,South Dakota,Custer County,78,158,2518
-SD,South Dakota,46,103,Pennington County,46,113,SD,South Dakota,Shannon County,58,155,864
+SD,South Dakota,46,103,Pennington County,46,102,SD,South Dakota,Oglala Lakota County,58,155,864
 SD,South Dakota,46,103,Pennington County,46,047,SD,South Dakota,Fall River County,50,87,1090
 SD,South Dakota,46,103,Pennington County,04,013,AZ,Arizona,Maricopa County,47,84,2542
 SD,South Dakota,46,103,Pennington County,46,065,SD,South Dakota,Hughes County,45,71,1504
@@ -86084,16 +86084,16 @@ SD,South Dakota,46,111,Sanborn County,46,005,SD,South Dakota,Beadle County,13,30
 SD,South Dakota,46,111,Sanborn County,46,035,SD,South Dakota,Davison County,13,26,400
 SD,South Dakota,46,111,Sanborn County,58,000,SS,,Total (State Aggregate),15,26,409
 SD,South Dakota,46,111,Sanborn County,59,000,DS,,Total (State Aggregate),15,27,664
-,,46,113,,96,000,SD,Total Migration-US and Foreign,Total (State Aggregate),204,440,5444
-,,46,113,,97,000,SD,Total Migration-US,Total (State Aggregate),204,440,5444
-,,46,113,,97,001,SD,Total Migration-US,Total (Same State),100,222,2044
-,,46,113,,97,003,SD,Total Migration-US,Total (Different State),104,218,3400
-,,46,113,,98,000,SD,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
-,,46,113,,46,113,SD,South Dakota,Non-migrants,2872,8759,84799
-,,46,113,,46,103,SD,South Dakota,Pennington County,58,130,797
-,,46,113,,31,161,NE,Nebraska,Sheridan County,12,27,475
-,,46,113,,58,000,SS,,Total (State Aggregate),42,92,1247
-,,46,113,,59,000,DS,,Total (State Aggregate),92,191,2925
+SD,South Dakota,46,102,Oglala Lakota County,96,000,SD,Total Migration-US and Foreign,Total (State Aggregate),204,440,5444
+SD,South Dakota,46,102,Oglala Lakota County,97,000,SD,Total Migration-US,Total (State Aggregate),204,440,5444
+SD,South Dakota,46,102,Oglala Lakota County,97,001,SD,Total Migration-US,Total (Same State),100,222,2044
+SD,South Dakota,46,102,Oglala Lakota County,97,003,SD,Total Migration-US,Total (Different State),104,218,3400
+SD,South Dakota,46,102,Oglala Lakota County,98,000,SD,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
+SD,South Dakota,46,102,Oglala Lakota County,46,102,SD,South Dakota,Non-migrants,2872,8759,84799
+SD,South Dakota,46,102,Oglala Lakota County,46,103,SD,South Dakota,Pennington County,58,130,797
+SD,South Dakota,46,102,Oglala Lakota County,31,161,NE,Nebraska,Sheridan County,12,27,475
+SD,South Dakota,46,102,Oglala Lakota County,58,000,SS,,Total (State Aggregate),42,92,1247
+SD,South Dakota,46,102,Oglala Lakota County,59,000,DS,,Total (State Aggregate),92,191,2925
 SD,South Dakota,46,115,Spink County,96,000,SD,Total Migration-US and Foreign,Total (State Aggregate),134,219,3958
 SD,South Dakota,46,115,Spink County,97,000,SD,Total Migration-US,Total (State Aggregate),134,219,3958
 SD,South Dakota,46,115,Spink County,97,001,SD,Total Migration-US,Total (Same State),94,145,2937
@@ -103177,18 +103177,18 @@ VA,Virginia,51,510,Alexandria city,59,003,DS,,Other Flows - Midwest,380,536,1967
 VA,Virginia,51,510,Alexandria city,59,005,DS,,Other Flows - South,611,985,34145
 VA,Virginia,51,510,Alexandria city,59,007,DS,,Other Flows - West,236,381,16138
 VA,Virginia,51,510,Alexandria city,57,009,FR,Foreign,Aggregate (county 9),38,62,2473
-,,51,515,,96,000,VA,Total Migration-US and Foreign,Total (State Aggregate),212,410,7086
-,,51,515,,97,000,VA,Total Migration-US,Total (State Aggregate),212,410,7086
-,,51,515,,97,001,VA,Total Migration-US,Total (Same State),161,303,5224
-,,51,515,,97,003,VA,Total Migration-US,Total (Different State),51,107,1863
-,,51,515,,98,000,VA,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
-,,51,515,,51,515,VA,Virginia,Non-migrants,2283,4616,96829
-,,51,515,,51,019,VA,Virginia,Bedford County,62,116,1737
-,,51,515,,51,770,VA,Virginia,Roanoke city,19,35,500
-,,51,515,,51,680,VA,Virginia,Lynchburg city,18,36,923
-,,51,515,,51,161,VA,Virginia,Roanoke County,15,24,494
-,,51,515,,58,000,SS,,Total (State Aggregate),47,92,1570
-,,51,515,,59,000,DS,,Total (State Aggregate),51,107,1863
+VA,Virginia,51,515,Bedford city,96,000,VA,Total Migration-US and Foreign,Total (State Aggregate),212,410,7086
+VA,Virginia,51,515,Bedford city,97,000,VA,Total Migration-US,Total (State Aggregate),212,410,7086
+VA,Virginia,51,515,Bedford city,97,001,VA,Total Migration-US,Total (Same State),161,303,5224
+VA,Virginia,51,515,Bedford city,97,003,VA,Total Migration-US,Total (Different State),51,107,1863
+VA,Virginia,51,515,Bedford city,98,000,VA,Total Migration-Foreign,Total (State Aggregate),-1,-1,-1
+VA,Virginia,51,515,Bedford city,51,515,VA,Virginia,Non-migrants,2283,4616,96829
+VA,Virginia,51,515,Bedford city,51,019,VA,Virginia,Bedford County,62,116,1737
+VA,Virginia,51,515,Bedford city,51,770,VA,Virginia,Roanoke city,19,35,500
+VA,Virginia,51,515,Bedford city,51,680,VA,Virginia,Lynchburg city,18,36,923
+VA,Virginia,51,515,Bedford city,51,161,VA,Virginia,Roanoke County,15,24,494
+VA,Virginia,51,515,Bedford city,58,000,SS,,Total (State Aggregate),47,92,1570
+VA,Virginia,51,515,Bedford city,59,000,DS,,Total (State Aggregate),51,107,1863
 VA,Virginia,51,520,Bristol city,96,000,VA,Total Migration-US and Foreign,Total (State Aggregate),664,1275,16287
 VA,Virginia,51,520,Bristol city,97,000,VA,Total Migration-US,Total (State Aggregate),664,1275,16287
 VA,Virginia,51,520,Bristol city,97,001,VA,Total Migration-US,Total (Same State),278,550,7799
@@ -105719,7 +105719,7 @@ WA,Washington,53,033,King County,47,187,TN,Tennessee,Williamson County,12,26,879
 WA,Washington,53,033,King County,49,057,UT,Utah,Weber County,12,23,463
 WA,Washington,53,033,King County,55,009,WI,Wisconsin,Brown County,12,19,4844
 WA,Washington,53,033,King County,57,003,FR,Foreign,Total (Different State),12,22,364
-WA,Washington,53,033,King County,02,261,AK,Alaska,Valdez Cordova Census Area,11,16,389
+WA,Washington,53,033,King County,02,261,AK,Alaska,Valdez-Cordova Census Area,11,16,389
 WA,Washington,53,033,King County,04,003,AZ,Arizona,Cochise County,11,17,347
 WA,Washington,53,033,King County,04,021,AZ,Arizona,Pinal County,11,18,502
 WA,Washington,53,033,King County,12,087,FL,Florida,Monroe County,11,16,418

@@ -2614,7 +2614,7 @@ NM,New Mexico,35,001,Bernalillo County,02,020,AK,Alaska,Anchorage Municipality,3
 CA,California,06,071,San Bernardino County,02,020,AK,Alaska,Anchorage Municipality,32,68,1166
 FL,Florida,12,009,Brevard County,02,020,AK,Alaska,Anchorage Municipality,31,66,1136
 TX,Texas,48,157,Fort Bend County,02,020,AK,Alaska,Anchorage Municipality,31,78,6353
-AK,Alaska,02,270,Wade Hampton Census Area,02,020,AK,Alaska,Anchorage Municipality,30,58,608
+AK,Alaska,02,158,Kusilvak Census Area,02,020,AK,Alaska,Anchorage Municipality,30,58,608
 FL,Florida,12,005,Bay County,02,020,AK,Alaska,Anchorage Municipality,30,75,1935
 GA,Georgia,13,121,Fulton County,02,020,AK,Alaska,Anchorage Municipality,30,39,1168
 OR,Oregon,41,005,Clackamas County,02,020,AK,Alaska,Anchorage Municipality,29,48,1939
@@ -2809,7 +2809,7 @@ AK,Alaska,02,050,Non-migrants,02,050,AK,Alaska,Bethel Census Area,4955,12786,215
 AK,Alaska,02,020,Anchorage Municipality,02,050,AK,Alaska,Bethel Census Area,114,249,5925
 AK,Alaska,02,170,Matanuska-Susitna Borough,02,050,AK,Alaska,Bethel Census Area,30,58,1526
 AK,Alaska,02,090,Fairbanks North Star Borough,02,050,AK,Alaska,Bethel Census Area,26,41,1013
-AK,Alaska,02,270,Wade Hampton Census Area,02,050,AK,Alaska,Bethel Census Area,22,63,595
+AK,Alaska,02,158,Kusilvak Census Area,02,050,AK,Alaska,Bethel Census Area,22,63,595
 AK,Alaska,02,122,Kenai Peninsula Borough,02,050,AK,Alaska,Bethel Census Area,12,25,431
 SS,,58,000,Total (State Aggregate),02,050,AK,Alaska,Bethel Census Area,27,58,1615
 DS,,59,000,Total (State Aggregate),02,050,AK,Alaska,Bethel Census Area,101,157,6079
@@ -3274,40 +3274,40 @@ DS,,59,003,Other flows - Midwest,02,240,AK,Alaska,Southeast Fairbanks Census Are
 DS,,59,005,Other flows - South,02,240,AK,Alaska,Southeast Fairbanks Census Area,52,114,3372
 DS,,59,007,Other flows - West,02,240,AK,Alaska,Southeast Fairbanks Census Area,83,177,5064
 FR,Foreign,57,009,Aggregate (county 9),02,240,AK,Alaska,Southeast Fairbanks Census Area,-1,-1,-1
-AK,Total Migration-US and Foreign,96,000,Valdez-Cordova Census Area Total Migration-US and Foreign,02,261,,,,441,770,23672
-AK,Total Migration-US,97,000,Valdez-Cordova Census Area Total Migration-US,02,261,,,,429,752,23466
-AK,Total Migration-US,97,001,Valdez-Cordova Census Area Total Migration-Same State,02,261,,,,178,308,8140
-AK,Total Migration-US,97,003,Valdez-Cordova Census Area Total Migration-Different State,02,261,,,,251,444,15326
-AK,Total Migration-Foreign,98,000,Valdez-Cordova Census Area Total Migration-Foreign,02,261,,,,12,18,206
-AK,Alaska,02,261,Non-migrants,02,261,,,,3728,7749,258328
-AK,Alaska,02,020,Anchorage Municipality,02,261,,,,82,134,4059
-AK,Alaska,02,170,Matanuska-Susitna Borough,02,261,,,,38,92,1782
-AK,Alaska,02,090,Fairbanks North Star Borough,02,261,,,,24,29,1000
-AK,Alaska,02,122,Kenai Peninsula Borough,02,261,,,,10,14,357
-SS,,58,000,Total (State Aggregate),02,261,,,,24,39,942
-DS,,59,000,Total (State Aggregate),02,261,,,,251,444,15326
-DS,,59,001,Other flows - Northeast,02,261,,,,20,35,964
-DS,,59,003,Other flows - Midwest,02,261,,,,37,62,1929
-DS,,59,005,Other flows - South,02,261,,,,47,89,2327
-DS,,59,007,Other flows - West,02,261,,,,147,258,10107
-FR,Foreign,57,009,Aggregate (county 9),02,261,,,,12,18,206
-AK,Total Migration-US and Foreign,96,000,Wade Hampton Census Area Total Migration-US and Foreign,02,270,,,,128,268,3641
-AK,Total Migration-US,97,000,Wade Hampton Census Area Total Migration-US,02,270,,,,128,268,3641
-AK,Total Migration-US,97,001,Wade Hampton Census Area Total Migration-Same State,02,270,,,,110,243,2939
-AK,Total Migration-US,97,003,Wade Hampton Census Area Total Migration-Different State,02,270,,,,18,25,702
-AK,Total Migration-Foreign,98,000,Wade Hampton Census Area Total Migration-Foreign,02,270,,,,-1,-1,-1
-AK,Alaska,02,270,Non-migrants,02,270,,,,1977,5500,54018
-AK,Alaska,02,020,Anchorage Municipality,02,270,,,,41,103,1055
-AK,Alaska,02,050,Bethel Census Area,02,270,,,,20,42,495
-AK,Alaska,02,170,Matanuska-Susitna Borough,02,270,,,,17,28,476
-AK,Alaska,02,090,Fairbanks North Star Borough,02,270,,,,10,13,199
-SS,,58,000,Total (State Aggregate),02,270,,,,22,57,714
-DS,,59,000,Total (State Aggregate),02,270,,,,18,25,702
-DS,,59,001,Other flows - Northeast,02,270,,,,-1,-1,-1
-DS,,59,003,Other flows - Midwest,02,270,,,,-1,-1,-1
-DS,,59,005,Other flows - South,02,270,,,,-1,-1,-1
-DS,,59,007,Other flows - West,02,270,,,,18,25,702
-FR,Foreign,57,009,Aggregate (county 9),02,270,,,,-1,-1,-1
+AK,Total Migration-US and Foreign,96,000,Valdez-Cordova Census Area Total Migration-US and Foreign,02,261,AK,Alaska,Valdez-Cordova Census Area,441,770,23672
+AK,Total Migration-US,97,000,Valdez-Cordova Census Area Total Migration-US,02,261,AK,Alaska,Valdez-Cordova Census Area,429,752,23466
+AK,Total Migration-US,97,001,Valdez-Cordova Census Area Total Migration-Same State,02,261,AK,Alaska,Valdez-Cordova Census Area,178,308,8140
+AK,Total Migration-US,97,003,Valdez-Cordova Census Area Total Migration-Different State,02,261,AK,Alaska,Valdez-Cordova Census Area,251,444,15326
+AK,Total Migration-Foreign,98,000,Valdez-Cordova Census Area Total Migration-Foreign,02,261,AK,Alaska,Valdez-Cordova Census Area,12,18,206
+AK,Alaska,02,261,Non-migrants,02,261,AK,Alaska,Valdez-Cordova Census Area,3728,7749,258328
+AK,Alaska,02,020,Anchorage Municipality,02,261,AK,Alaska,Valdez-Cordova Census Area,82,134,4059
+AK,Alaska,02,170,Matanuska-Susitna Borough,02,261,AK,Alaska,Valdez-Cordova Census Area,38,92,1782
+AK,Alaska,02,090,Fairbanks North Star Borough,02,261,AK,Alaska,Valdez-Cordova Census Area,24,29,1000
+AK,Alaska,02,122,Kenai Peninsula Borough,02,261,AK,Alaska,Valdez-Cordova Census Area,10,14,357
+SS,,58,000,Total (State Aggregate),02,261,AK,Alaska,Valdez-Cordova Census Area,24,39,942
+DS,,59,000,Total (State Aggregate),02,261,AK,Alaska,Valdez-Cordova Census Area,251,444,15326
+DS,,59,001,Other flows - Northeast,02,261,AK,Alaska,Valdez-Cordova Census Area,20,35,964
+DS,,59,003,Other flows - Midwest,02,261,AK,Alaska,Valdez-Cordova Census Area,37,62,1929
+DS,,59,005,Other flows - South,02,261,AK,Alaska,Valdez-Cordova Census Area,47,89,2327
+DS,,59,007,Other flows - West,02,261,AK,Alaska,Valdez-Cordova Census Area,147,258,10107
+FR,Foreign,57,009,Aggregate (county 9),02,261,AK,Alaska,Valdez-Cordova Census Area,12,18,206
+AK,Total Migration-US and Foreign,96,000,Wade Hampton Census Area Total Migration-US and Foreign,02,158,AK,Alaska,Kusilvak Census Area,128,268,3641
+AK,Total Migration-US,97,000,Wade Hampton Census Area Total Migration-US,02,158,AK,Alaska,Kusilvak Census Area,128,268,3641
+AK,Total Migration-US,97,001,Wade Hampton Census Area Total Migration-Same State,02,158,AK,Alaska,Kusilvak Census Area,110,243,2939
+AK,Total Migration-US,97,003,Wade Hampton Census Area Total Migration-Different State,02,158,AK,Alaska,Kusilvak Census Area,18,25,702
+AK,Total Migration-Foreign,98,000,Wade Hampton Census Area Total Migration-Foreign,02,158,AK,Alaska,Kusilvak Census Area,-1,-1,-1
+AK,Alaska,02,158,Non-migrants,02,158,AK,Alaska,Kusilvak Census Area,1977,5500,54018
+AK,Alaska,02,020,Anchorage Municipality,02,158,AK,Alaska,Kusilvak Census Area,41,103,1055
+AK,Alaska,02,050,Bethel Census Area,02,158,AK,Alaska,Kusilvak Census Area,20,42,495
+AK,Alaska,02,170,Matanuska-Susitna Borough,02,158,AK,Alaska,Kusilvak Census Area,17,28,476
+AK,Alaska,02,090,Fairbanks North Star Borough,02,158,AK,Alaska,Kusilvak Census Area,10,13,199
+SS,,58,000,Total (State Aggregate),02,158,AK,Alaska,Kusilvak Census Area,22,57,714
+DS,,59,000,Total (State Aggregate),02,158,AK,Alaska,Kusilvak Census Area,18,25,702
+DS,,59,001,Other flows - Northeast,02,158,AK,Alaska,Kusilvak Census Area,-1,-1,-1
+DS,,59,003,Other flows - Midwest,02,158,AK,Alaska,Kusilvak Census Area,-1,-1,-1
+DS,,59,005,Other flows - South,02,158,AK,Alaska,Kusilvak Census Area,-1,-1,-1
+DS,,59,007,Other flows - West,02,158,AK,Alaska,Kusilvak Census Area,18,25,702
+FR,Foreign,57,009,Aggregate (county 9),02,158,AK,Alaska,Kusilvak Census Area,-1,-1,-1
 AK,Total Migration-US and Foreign,96,000,Wrangell City and Borough Total Migration-US and Foreign,02,275,AK,Alaska,Wrangell City and Borough,85,135,3015
 AK,Total Migration-US,97,000,Wrangell City and Borough Total Migration-US,02,275,AK,Alaska,Wrangell City and Borough,85,135,3015
 AK,Total Migration-US,97,001,Wrangell City and Borough Total Migration-Same State,02,275,AK,Alaska,Wrangell City and Borough,42,61,1774
@@ -44532,7 +44532,7 @@ KS,Total Migration-US,97,000,Clay County Total Migration-US,20,027,KS,Kansas,Cla
 KS,Total Migration-US,97,001,Clay County Total Migration-Same State,20,027,KS,Kansas,Clay County,155,314,5442
 KS,Total Migration-US,97,003,Clay County Total Migration-Different State,20,027,KS,Kansas,Clay County,103,239,3589
 KS,Total Migration-Foreign,98,000,Clay County Total Migration-Foreign,20,027,KS,Kansas,Clay County,-1,-1,-1
-KS,Kansas,20,027,Non-migrants,20,027,KS,Kansas,Clay County,3062,6811,157748
+KS,Kansas,20,027,Non-migrants,20,027,KS,Kansas,Clay County,3195,7129,165018
 KS,Kansas,20,161,Riley County,20,027,KS,Kansas,Clay County,33,67,1036
 KS,Kansas,20,061,Geary County,20,027,KS,Kansas,Clay County,22,53,855
 KS,Kansas,20,029,Cloud County,20,027,KS,Kansas,Clay County,14,33,440
@@ -44545,14 +44545,14 @@ DS,,59,003,Other flows - Midwest,20,027,KS,Kansas,Clay County,27,57,930
 DS,,59,005,Other flows - South,20,027,KS,Kansas,Clay County,48,119,1873
 DS,,59,007,Other flows - West,20,027,KS,Kansas,Clay County,28,63,787
 FR,Foreign,57,009,Aggregate (county 9),20,027,KS,Kansas,Clay County,-1,-1,-1
-KS,Total Migration-US and Foreign,96,000,Cloud County Total Migration-US and Foreign,20,029,KS,Kansas,Cloud County,54,116,1794
-KS,Total Migration-US,97,000,Cloud County Total Migration-US,20,029,KS,Kansas,Cloud County,54,116,1794
-KS,Total Migration-US,97,001,Cloud County Total Migration-Same State,20,029,KS,Kansas,Cloud County,54,116,1794
-KS,Total Migration-US,97,003,Cloud County Total Migration-Different State,20,029,KS,Kansas,Cloud County,21,48,400
-KS,Kansas,20,029,Non-migrants,20,029,KS,Kansas,Cloud County,593,1251,24731
-KS,Kansas,20,123,Mitchell County,20,029,KS,Kansas,Cloud County,27,55,1084
-SS,,58,000,Total (State Aggregate),20,029,KS,Kansas,Cloud County,27,61,710
-DS,,59,000,Total (State Aggregate),20,029,KS,Kansas,Cloud County,21,48,400
+KS,Total Migration-US and Foreign,96,000,Cloud County Total Migration-US and Foreign,20,029,KS,Kansas,Cloud County,-1,-1,-1
+KS,Total Migration-US,97,000,Cloud County Total Migration-US,20,029,KS,Kansas,Cloud County,-1,-1,-1
+KS,Total Migration-US,97,001,Cloud County Total Migration-Same State,20,029,KS,Kansas,Cloud County,-1,-1,-1
+KS,Total Migration-US,97,003,Cloud County Total Migration-Different State,20,029,KS,Kansas,Cloud County,-1,-1,-1
+KS,Kansas,20,029,Non-migrants,20,029,KS,Kansas,Cloud County,3453,7364,154831
+KS,Kansas,20,123,Mitchell County,20,029,KS,Kansas,Cloud County,-1,-1,-1
+SS,,58,000,Total (State Aggregate),20,029,KS,Kansas,Cloud County,-1,-1,-1
+DS,,59,000,Total (State Aggregate),20,029,KS,Kansas,Cloud County,-1,-1,-1
 DS,,59,003,Other flows - Midwest,20,029,KS,Kansas,Cloud County,-1,-1,-1
 DS,,59,005,Other flows - South,20,029,KS,Kansas,Cloud County,-1,-1,-1
 DS,,59,007,Other flows - West,20,029,KS,Kansas,Cloud County,-1,-1,-1
@@ -45166,7 +45166,7 @@ FR,Foreign,57,009,Aggregate (county 9),20,087,KS,Kansas,Jefferson County,-1,-1,-
 KS,Total Migration-US and Foreign,96,000,Jewell County Total Migration-US and Foreign,20,089,KS,Kansas,Jewell County,-1,-1,-1
 KS,Total Migration-US,97,000,Jewell County Total Migration-US,20,089,KS,Kansas,Jewell County,-1,-1,-1
 KS,Total Migration-US,97,001,Jewell County Total Migration-Same State,20,089,KS,Kansas,Jewell County,-1,-1,-1
-KS,Kansas,20,089,Non-migrants,20,089,KS,Kansas,Jewell County,24,48,1404
+KS,Kansas,20,089,Non-migrants,20,089,KS,Kansas,Jewell County,1280,2572,55379
 SS,,58,000,Total (State Aggregate),20,089,KS,Kansas,Jewell County,-1,-1,-1
 KS,Total Migration-US and Foreign,96,000,Johnson County Total Migration-US and Foreign,20,091,KS,Kansas,Johnson County,14830,27796,857087
 KS,Total Migration-US,97,000,Johnson County Total Migration-US,20,091,KS,Kansas,Johnson County,14659,27429,843261
@@ -45860,7 +45860,7 @@ KS,Total Migration-US and Foreign,96,000,Phillips County Total Migration-US and 
 KS,Total Migration-US,97,000,Phillips County Total Migration-US,20,147,KS,Kansas,Phillips County,123,245,3944
 KS,Total Migration-US,97,001,Phillips County Total Migration-Same State,20,147,KS,Kansas,Phillips County,73,147,2398
 KS,Total Migration-US,97,003,Phillips County Total Migration-Different State,20,147,KS,Kansas,Phillips County,50,98,1546
-KS,Kansas,20,147,Non-migrants,20,147,KS,Kansas,Phillips County,2124,4644,103019
+KS,Kansas,20,147,Non-migrants,20,147,KS,Kansas,Phillips County,2166,4753,104891
 KS,Kansas,20,051,Ellis County,20,147,KS,Kansas,Phillips County,12,16,321
 KS,Kansas,20,137,Norton County,20,147,KS,Kansas,Phillips County,11,18,313
 SS,,58,000,Total (State Aggregate),20,147,KS,Kansas,Phillips County,50,113,1764
@@ -46428,7 +46428,7 @@ KS,Total Migration-US and Foreign,96,000,Smith County Total Migration-US and For
 KS,Total Migration-US,97,000,Smith County Total Migration-US,20,183,KS,Kansas,Smith County,-1,-1,-1
 KS,Total Migration-US,97,001,Smith County Total Migration-Same State,20,183,KS,Kansas,Smith County,-1,-1,-1
 KS,Total Migration-US,97,003,Smith County Total Migration-Different State,20,183,KS,Kansas,Smith County,-1,-1,-1
-KS,Kansas,20,183,Non-migrants,20,183,KS,Kansas,Smith County,170,353,7313
+KS,Kansas,20,183,Non-migrants,20,183,KS,Kansas,Smith County,1621,3329,72558
 SS,,58,000,Total (State Aggregate),20,183,KS,Kansas,Smith County,-1,-1,-1
 DS,,59,000,Total (State Aggregate),20,183,KS,Kansas,Smith County,-1,-1,-1
 DS,,59,003,Other flows - Midwest,20,183,KS,Kansas,Smith County,-1,-1,-1
@@ -46540,34 +46540,34 @@ DS,,59,000,Total (State Aggregate),20,199,KS,Kansas,Wallace County,13,27,485
 DS,,59,003,Other flows - Midwest,20,199,KS,Kansas,Wallace County,-1,-1,-1
 DS,,59,005,Other flows - South,20,199,KS,Kansas,Wallace County,-1,-1,-1
 DS,,59,007,Other flows - West,20,199,KS,Kansas,Wallace County,-1,-1,-1
-KS,Total Migration-US and Foreign,96,000,Washington County Total Migration-US and Foreign,20,201,KS,Kansas,Washington County,8285,17139,367087
-KS,Total Migration-US,97,000,Washington County Total Migration-US,20,201,KS,Kansas,Washington County,8285,17139,367087
-KS,Total Migration-US,97,001,Washington County Total Migration-Same State,20,201,KS,Kansas,Washington County,8075,16725,360442
-KS,Total Migration-US,97,003,Washington County Total Migration-Different State,20,201,KS,Kansas,Washington County,210,414,6645
-KS,Kansas,20,029,Cloud County,20,201,KS,Kansas,Washington County,2860,6113,130100
+KS,Total Migration-US and Foreign,96,000,Washington County Total Migration-US and Foreign,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Total Migration-US,97,000,Washington County Total Migration-US,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Total Migration-US,97,001,Washington County Total Migration-Same State,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Total Migration-US,97,003,Washington County Total Migration-Different State,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,029,Cloud County,20,201,KS,Kansas,Washington County,-1,-1,-1
 KS,Kansas,20,201,Non-migrants,20,201,KS,Kansas,Washington County,2338,5073,111553
-KS,Kansas,20,157,Republic County,20,201,KS,Kansas,Washington County,2026,4143,92394
-KS,Kansas,20,183,Smith County,20,201,KS,Kansas,Washington County,1451,2976,65245
-KS,Kansas,20,089,Jewell County,20,201,KS,Kansas,Washington County,1256,2524,53975
-KS,Kansas,20,027,Clay County,20,201,KS,Kansas,Washington County,133,318,7270
-KS,Kansas,20,147,Phillips County,20,201,KS,Kansas,Washington County,42,109,1872
-KS,Kansas,20,117,Marshall County,20,201,KS,Kansas,Washington County,37,75,1013
-KS,Kansas,20,161,Riley County,20,201,KS,Kansas,Washington County,31,51,1026
-KS,Kansas,20,123,Mitchell County,20,201,KS,Kansas,Washington County,29,60,844
-KS,Kansas,20,169,Saline County,20,201,KS,Kansas,Washington County,29,54,972
-KS,Kansas,20,051,Ellis County,20,201,KS,Kansas,Washington County,16,22,328
-KS,Kansas,20,091,Johnson County,20,201,KS,Kansas,Washington County,16,18,245
-KS,Kansas,20,173,Sedgwick County,20,201,KS,Kansas,Washington County,16,22,179
-KS,Kansas,20,177,Shawnee County,20,201,KS,Kansas,Washington County,16,23,378
-NE,Nebraska,31,109,Lancaster County,20,201,KS,Kansas,Washington County,12,23,178
-KS,Kansas,20,041,Dickinson County,20,201,KS,Kansas,Washington County,10,18,341
-KS,Kansas,20,045,Douglas County,20,201,KS,Kansas,Washington County,10,17,528
-SS,,58,000,Total (State Aggregate),20,201,KS,Kansas,Washington County,97,182,3733
-DS,,59,000,Total (State Aggregate),20,201,KS,Kansas,Washington County,198,391,6467
+KS,Kansas,20,157,Non-migrants,20,157,KS,Kansas,Republic County,2026,4143,92394
+KS,Kansas,20,183,Smith County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,089,Jewell County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,027,Clay County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,147,Phillips County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,117,Marshall County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,161,Riley County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,123,Mitchell County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,169,Saline County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,051,Ellis County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,091,Johnson County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,173,Sedgwick County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,177,Shawnee County,20,201,KS,Kansas,Washington County,-1,-1,-1
+NE,Nebraska,31,109,Lancaster County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,041,Dickinson County,20,201,KS,Kansas,Washington County,-1,-1,-1
+KS,Kansas,20,045,Douglas County,20,201,KS,Kansas,Washington County,-1,-1,-1
+SS,,58,000,Total (State Aggregate),20,201,KS,Kansas,Washington County,-1,-1,-1
+DS,,59,000,Total (State Aggregate),20,201,KS,Kansas,Washington County,-1,-1,-1
 DS,,59,001,Other flows - Northeast,20,201,KS,Kansas,Washington County,-1,-1,-1
-DS,,59,003,Other flows - Midwest,20,201,KS,Kansas,Washington County,94,186,2922
-DS,,59,005,Other flows - South,20,201,KS,Kansas,Washington County,59,119,2042
-DS,,59,007,Other flows - West,20,201,KS,Kansas,Washington County,45,86,1503
+DS,,59,003,Other flows - Midwest,20,201,KS,Kansas,Washington County,-1,-1,-1
+DS,,59,005,Other flows - South,20,201,KS,Kansas,Washington County,-1,-1,-1
+DS,,59,007,Other flows - West,20,201,KS,Kansas,Washington County,-1,-1,-1
 KS,Total Migration-US and Foreign,96,000,Wichita County Total Migration-US and Foreign,20,203,KS,Kansas,Wichita County,41,88,1382
 KS,Total Migration-US,97,000,Wichita County Total Migration-US,20,203,KS,Kansas,Wichita County,41,88,1382
 KS,Total Migration-US,97,001,Wichita County Total Migration-Same State,20,203,KS,Kansas,Wichita County,41,88,1382
@@ -71017,7 +71017,7 @@ NE,Total Migration-US,97,000,Sheridan County Total Migration-US,31,161,NE,Nebras
 NE,Total Migration-US,97,001,Sheridan County Total Migration-Same State,31,161,NE,Nebraska,Sheridan County,85,166,2353
 NE,Total Migration-US,97,003,Sheridan County Total Migration-Different State,31,161,NE,Nebraska,Sheridan County,86,215,2963
 NE,Nebraska,31,161,Non-migrants,31,161,NE,Nebraska,Sheridan County,1923,4127,84143
-SD,South Dakota,46,113,Shannon County,31,161,NE,Nebraska,Sheridan County,15,42,316
+SD,South Dakota,46,102,Oglala Lakota County,31,161,NE,Nebraska,Sheridan County,15,42,316
 NE,Nebraska,31,045,Dawes County,31,161,NE,Nebraska,Sheridan County,13,18,348
 SS,,58,000,Total (State Aggregate),31,161,NE,Nebraska,Sheridan County,72,148,2005
 DS,,59,000,Total (State Aggregate),31,161,NE,Nebraska,Sheridan County,71,173,2648
@@ -102663,7 +102663,7 @@ SD,South Dakota,46,099,Minnehaha County,46,103,SD,South Dakota,Pennington County
 SD,South Dakota,46,081,Lawrence County,46,103,SD,South Dakota,Pennington County,105,169,3388
 FR,Foreign,57,005,Aggregate (county 5),46,103,SD,South Dakota,Pennington County,69,138,2843
 AZ,Arizona,04,013,Maricopa County,46,103,SD,South Dakota,Pennington County,66,116,3651
-SD,South Dakota,46,113,Shannon County,46,103,SD,South Dakota,Pennington County,66,171,1306
+SD,South Dakota,46,102,Oglala Lakota County,46,103,SD,South Dakota,Pennington County,66,171,1306
 FL,Florida,12,086,Miami-Dade County,46,103,SD,South Dakota,Pennington County,53,61,1484
 WY,Wyoming,56,005,Campbell County,46,103,SD,South Dakota,Pennington County,38,74,1709
 CA,California,06,037,Los Angeles County,46,103,SD,South Dakota,Pennington County,36,39,1277
@@ -102785,18 +102785,18 @@ DS,,59,000,Total (State Aggregate),46,111,SD,South Dakota,Sanborn County,10,16,6
 DS,,59,001,Other flows - Northeast,46,111,SD,South Dakota,Sanborn County,-1,-1,-1
 DS,,59,003,Other flows - Midwest,46,111,SD,South Dakota,Sanborn County,-1,-1,-1
 DS,,59,005,Other flows - South,46,111,SD,South Dakota,Sanborn County,-1,-1,-1
-SD,Total Migration-US and Foreign,96,000,Shannon County Total Migration-US and Foreign,46,113,,,,207,488,5852
-SD,Total Migration-US,97,000,Shannon County Total Migration-US,46,113,,,,207,488,5852
-SD,Total Migration-US,97,001,Shannon County Total Migration-Same State,46,113,,,,121,297,2764
-SD,Total Migration-US,97,003,Shannon County Total Migration-Different State,46,113,,,,86,191,3088
-SD,South Dakota,46,113,Non-migrants,46,113,,,,2957,8999,95194
-SD,South Dakota,46,103,Pennington County,46,113,,,,82,200,1591
-SS,,58,000,Total (State Aggregate),46,113,,,,39,97,1173
-DS,,59,000,Total (State Aggregate),46,113,,,,86,191,3088
-DS,,59,001,Other flows - Northeast,46,113,,,,-1,-1,-1
-DS,,59,003,Other flows - Midwest,46,113,,,,41,89,1105
-DS,,59,005,Other flows - South,46,113,,,,17,35,926
-DS,,59,007,Other flows - West,46,113,,,,28,67,1057
+SD,Total Migration-US and Foreign,96,000,Shannon County Total Migration-US and Foreign,46,102,SD,South Dakota,Oglala Lakota County,207,488,5852
+SD,Total Migration-US,97,000,Shannon County Total Migration-US,46,102,SD,South Dakota,Oglala Lakota County,207,488,5852
+SD,Total Migration-US,97,001,Shannon County Total Migration-Same State,46,102,SD,South Dakota,Oglala Lakota County,121,297,2764
+SD,Total Migration-US,97,003,Shannon County Total Migration-Different State,46,102,SD,South Dakota,Oglala Lakota County,86,191,3088
+SD,South Dakota,46,102,Non-migrants,46,102,SD,South Dakota,Oglala Lakota County,2957,8999,95194
+SD,South Dakota,46,103,Pennington County,46,102,SD,South Dakota,Oglala Lakota County,82,200,1591
+SS,,58,000,Total (State Aggregate),46,102,SD,South Dakota,Oglala Lakota County,39,97,1173
+DS,,59,000,Total (State Aggregate),46,102,SD,South Dakota,Oglala Lakota County,86,191,3088
+DS,,59,001,Other flows - Northeast,46,102,SD,South Dakota,Oglala Lakota County,-1,-1,-1
+DS,,59,003,Other flows - Midwest,46,102,SD,South Dakota,Oglala Lakota County,41,89,1105
+DS,,59,005,Other flows - South,46,102,SD,South Dakota,Oglala Lakota County,17,35,926
+DS,,59,007,Other flows - West,46,102,SD,South Dakota,Oglala Lakota County,28,67,1057
 SD,Total Migration-US and Foreign,96,000,Spink County Total Migration-US and Foreign,46,115,SD,South Dakota,Spink County,156,258,6887
 SD,Total Migration-US,97,000,Spink County Total Migration-US,46,115,SD,South Dakota,Spink County,156,258,6887
 SD,Total Migration-US,97,001,Spink County Total Migration-Same State,46,115,SD,South Dakota,Spink County,103,173,4676
@@ -121626,23 +121626,23 @@ DS,,59,003,Other flows - Midwest,51,510,VA,Virginia,Alexandria city,290,477,2613
 DS,,59,005,Other flows - South,51,510,VA,Virginia,Alexandria city,631,1054,54525
 DS,,59,007,Other flows - West,51,510,VA,Virginia,Alexandria city,287,490,23332
 FR,Foreign,57,009,Aggregate (county 9),51,510,VA,Virginia,Alexandria city,-1,-1,-1
-VA,Total Migration-US and Foreign,96,000,Bedford city Total Migration-US and Foreign,51,515,,,,285,542,8219
-VA,Total Migration-US,97,000,Bedford city Total Migration-US,51,515,,,,285,542,8219
-VA,Total Migration-US,97,001,Bedford city Total Migration-Same State,51,515,,,,247,473,7182
-VA,Total Migration-US,97,003,Bedford city Total Migration-Different State,51,515,,,,38,69,1037
-VA,Total Migration-Foreign,98,000,Bedford city Total Migration-Foreign,51,515,,,,-1,-1,-1
-VA,Virginia,51,515,Non-migrants,51,515,,,,2139,4384,96042
-VA,Virginia,51,019,Bedford County,51,515,,,,152,301,4519
-VA,Virginia,51,680,Lynchburg city,51,515,,,,20,38,532
-VA,Virginia,51,770,Roanoke city,51,515,,,,18,33,326
-VA,Virginia,51,031,Campbell County,51,515,,,,14,29,615
-SS,,58,000,Total (State Aggregate),51,515,,,,43,72,1191
-DS,,59,000,Total (State Aggregate),51,515,,,,38,69,1037
-DS,,59,001,Other flows - Northeast,51,515,,,,11,21,264
-DS,,59,003,Other flows - Midwest,51,515,,,,-1,-1,-1
-DS,,59,005,Other flows - South,51,515,,,,27,48,773
-DS,,59,007,Other flows - West,51,515,,,,-1,-1,-1
-FR,Foreign,57,009,Aggregate (county 9),51,515,,,,-1,-1,-1
+VA,Total Migration-US and Foreign,96,000,Bedford city Total Migration-US and Foreign,51,515,VA,Virginia,Bedford city,285,542,8219
+VA,Total Migration-US,97,000,Bedford city Total Migration-US,51,515,VA,Virginia,Bedford city,285,542,8219
+VA,Total Migration-US,97,001,Bedford city Total Migration-Same State,51,515,VA,Virginia,Bedford city,247,473,7182
+VA,Total Migration-US,97,003,Bedford city Total Migration-Different State,51,515,VA,Virginia,Bedford city,38,69,1037
+VA,Total Migration-Foreign,98,000,Bedford city Total Migration-Foreign,51,515,VA,Virginia,Bedford city,-1,-1,-1
+VA,Virginia,51,515,Non-migrants,51,515,VA,Virginia,Bedford city,2139,4384,96042
+VA,Virginia,51,019,Bedford County,51,515,VA,Virginia,Bedford city,152,301,4519
+VA,Virginia,51,680,Lynchburg city,51,515,VA,Virginia,Bedford city,20,38,532
+VA,Virginia,51,770,Roanoke city,51,515,VA,Virginia,Bedford city,18,33,326
+VA,Virginia,51,031,Campbell County,51,515,VA,Virginia,Bedford city,14,29,615
+SS,,58,000,Total (State Aggregate),51,515,VA,Virginia,Bedford city,43,72,1191
+DS,,59,000,Total (State Aggregate),51,515,VA,Virginia,Bedford city,38,69,1037
+DS,,59,001,Other flows - Northeast,51,515,VA,Virginia,Bedford city,11,21,264
+DS,,59,003,Other flows - Midwest,51,515,VA,Virginia,Bedford city,-1,-1,-1
+DS,,59,005,Other flows - South,51,515,VA,Virginia,Bedford city,27,48,773
+DS,,59,007,Other flows - West,51,515,VA,Virginia,Bedford city,-1,-1,-1
+FR,Foreign,57,009,Aggregate (county 9),51,515,VA,Virginia,Bedford city,-1,-1,-1
 VA,Total Migration-US and Foreign,96,000,Bristol city Total Migration-US and Foreign,51,520,VA,Virginia,Bristol city,686,1336,21688
 VA,Total Migration-US,97,000,Bristol city Total Migration-US,51,520,VA,Virginia,Bristol city,686,1336,21688
 VA,Total Migration-US,97,001,Bristol city Total Migration-Same State,51,520,VA,Virginia,Bristol city,255,525,9355

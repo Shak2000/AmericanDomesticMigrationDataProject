@@ -52,8 +52,6 @@ AL,Alabama,01,46,SD,South Dakota,49,113,1526
 AL,Alabama,01,44,RI,Rhode Island,46,92,1147
 AL,Alabama,01,50,VT,Vermont,36,65,871
 AL,Alabama,01,01,AL,AL Non-migrants,1404958,3249579,44866044
-AL,Alabama,01,00,,INTERNAL REVENUE SERVICE,,,
-AL,Alabama,01,00,,STATISTICS OF INCOME,,,
 AK,Alaska,02,96,US+FO,Total Migration-US and Foreign,14549,29432,384679
 AK,Alaska,02,53,WA,Washington,1862,3562,54659
 AK,Alaska,02,06,CA,California,1835,3507,45449
@@ -107,8 +105,6 @@ AK,Alaska,02,11,DC,District of Columbia,25,43,887
 AK,Alaska,02,44,RI,Rhode Island,19,36,527
 AK,Alaska,02,10,DE,Delaware,19,39,388
 AK,Alaska,02,02,AK,AK Non-migrants,188978,433904,7893710
-AK,Alaska,02,00,,INTERNAL REVENUE SERVICE,,,
-AK,Alaska,02,00,,STATISTICS OF INCOME,,,
 AZ,Arizona,04,96,US+FO,Total Migration-US and Foreign,101506,202232,3195951
 AZ,Arizona,04,06,CA,California,25875,55654,862062
 AZ,Arizona,04,48,TX,Texas,5597,11618,182688
@@ -161,8 +157,6 @@ AZ,Arizona,04,54,WV,West Virginia,170,326,5311
 AZ,Arizona,04,10,DE,Delaware,135,265,5829
 AZ,Arizona,04,11,DC,District of Columbia,117,176,3775
 AZ,Arizona,04,04,AZ,AZ Non-migrants,1312808,2991071,45042340
-AZ,Arizona,04,00,,INTERNAL REVENUE SERVICE,,,
-AZ,Arizona,04,00,,STATISTICS OF INCOME,,,
 AR,Arkansas,05,96,US+FO,Total Migration-US and Foreign,34166,74697,913444
 AR,Arkansas,05,48,TX,Texas,5815,13032,154463
 AR,Arkansas,05,06,CA,California,3187,7218,81522
@@ -216,8 +210,6 @@ AR,Arkansas,05,10,DE,Delaware,33,76,898
 AR,Arkansas,05,44,RI,Rhode Island,25,47,505
 AR,Arkansas,05,50,VT,Vermont,23,49,670
 AR,Arkansas,05,05,AR,AR Non-migrants,799339,1847567,23286626
-AR,Arkansas,05,00,,INTERNAL REVENUE SERVICE,,,
-AR,Arkansas,05,00,,STATISTICS OF INCOME,,,
 CA,California,06,96,US+FO,Total Migration-US and Foreign,198917,353108,5807176
 CA,California,06,57,FR,Foreign,22871,38215,497562
 CA,California,06,48,TX,Texas,14385,28368,433228
@@ -271,8 +263,6 @@ CA,California,06,50,VT,Vermont,366,504,8651
 CA,California,06,10,DE,Delaware,351,645,12255
 CA,California,06,54,WV,West Virginia,336,592,8307
 CA,California,06,06,CA,CA Non-migrants,9915747,22414007,384678746
-CA,California,06,00,,INTERNAL REVENUE SERVICE,,,
-CA,California,06,00,,STATISTICS OF INCOME,,,
 CO,Colorado,08,96,US+FO,Total Migration-US and Foreign,88633,172074,2860329
 CO,Colorado,08,06,CA,California,15400,32042,591171
 CO,Colorado,08,48,TX,Texas,7599,16408,267096
@@ -326,8 +316,6 @@ CO,Colorado,08,54,WV,West Virginia,184,329,4338
 CO,Colorado,08,44,RI,Rhode Island,129,199,2646
 CO,Colorado,08,10,DE,Delaware,113,210,3213
 CO,Colorado,08,08,CO,CO Non-migrants,1289065,2809007,48696497
-CO,Colorado,08,00,,INTERNAL REVENUE SERVICE,,,
-CO,Colorado,08,00,,STATISTICS OF INCOME,,,
 CT,Connecticut,09,96,US+FO,Total Migration-US and Foreign,35221,64065,1735618
 CT,Connecticut,09,36,NY,New York,8578,15818,577432
 CT,Connecticut,09,25,MA,Massachusetts,3928,6436,153973
@@ -381,8 +369,6 @@ CT,Connecticut,09,56,WY,Wyoming,40,57,1036
 CT,Connecticut,09,46,SD,South Dakota,24,45,469
 CT,Connecticut,09,38,ND,North Dakota,16,39,424
 CT,Connecticut,09,09,CT,CT Non-migrants,1209762,2539958,58713546
-CT,Connecticut,09,00,,INTERNAL REVENUE SERVICE,,,
-CT,Connecticut,09,00,,STATISTICS OF INCOME,,,
 DE,Delaware,10,96,US+FO,Total Migration-US and Foreign,13008,25476,453880
 DE,Delaware,10,42,PA,Pennsylvania,3444,6431,113242
 DE,Delaware,10,24,MD,Maryland,2202,4176,64783
@@ -436,8 +422,6 @@ DE,Delaware,10,56,WY,Wyoming,9,24,168
 DE,Delaware,10,16,ID,Idaho,8,21,754
 DE,Delaware,10,46,SD,South Dakota,6,8,136
 DE,Delaware,10,10,DE,DE Non-migrants,259331,564338,10114378
-DE,Delaware,10,00,,INTERNAL REVENUE SERVICE,,,
-DE,Delaware,10,00,,STATISTICS OF INCOME,,,
 DC,District of Columbia,11,96,US+FO,Total Migration-US and Foreign,21574,31971,607448
 DC,District of Columbia,11,24,MD,Maryland,6392,11534,170498
 DC,District of Columbia,11,51,VA,Virginia,3309,4995,111611
@@ -491,8 +475,6 @@ DC,District of Columbia,11,30,MT,Montana,14,20,286
 DC,District of Columbia,11,38,ND,North Dakota,11,15,200
 DC,District of Columbia,11,46,SD,South Dakota,10,10,190
 DC,District of Columbia,11,11,DC,DC Non-migrants,203048,370208,6830017
-DC,District of Columbia,11,00,,INTERNAL REVENUE SERVICE,,,
-DC,District of Columbia,11,00,,STATISTICS OF INCOME,,,
 FL,Florida,12,96,US+FO,Total Migration-US and Foreign,239487,458612,7981569
 FL,Florida,12,36,NY,New York,33701,64168,1143646
 FL,Florida,12,34,NJ,New Jersey,13934,26807,553839
@@ -546,8 +528,6 @@ FL,Florida,12,46,SD,South Dakota,258,550,6321
 FL,Florida,12,56,WY,Wyoming,257,525,10249
 FL,Florida,12,38,ND,North Dakota,250,501,5573
 FL,Florida,12,12,FL,FL Non-migrants,4897226,10226112,162613702
-FL,Florida,12,00,,INTERNAL REVENUE SERVICE,,,
-FL,Florida,12,00,,STATISTICS OF INCOME,,,
 GA,Georgia,13,96,US+FO,Total Migration-US and Foreign,120493,245698,3812376
 GA,Georgia,13,12,FL,Florida,18778,37125,534261
 GA,Georgia,13,01,AL,Alabama,7388,14956,189827
@@ -601,8 +581,6 @@ GA,Georgia,13,30,MT,Montana,119,223,2460
 GA,Georgia,13,46,SD,South Dakota,106,232,2148
 GA,Georgia,13,56,WY,Wyoming,92,180,1796
 GA,Georgia,13,13,GA,GA Non-migrants,2335771,5274236,82200448
-GA,Georgia,13,00,,INTERNAL REVENUE SERVICE,,,
-GA,Georgia,13,00,,STATISTICS OF INCOME,,,
 HI,Hawaii,15,96,US+FO,Total Migration-US and Foreign,24194,47986,615906
 HI,Hawaii,15,06,CA,California,5754,10984,163039
 HI,Hawaii,15,57,FR,Foreign,3178,5820,69694
@@ -656,8 +634,6 @@ HI,Hawaii,15,11,DC,District of Columbia,42,66,1353
 HI,Hawaii,15,10,DE,Delaware,37,55,762
 HI,Hawaii,15,38,ND,North Dakota,36,82,1079
 HI,Hawaii,15,15,HI,HI Non-migrants,421772,889831,15474265
-HI,Hawaii,15,00,,INTERNAL REVENUE SERVICE,,,
-HI,Hawaii,15,00,,STATISTICS OF INCOME,,,
 ID,Idaho,16,96,US+FO,Total Migration-US and Foreign,23282,51953,638887
 ID,Idaho,16,06,CA,California,5165,12168,159806
 ID,Idaho,16,53,WA,Washington,4099,8665,107071
@@ -711,8 +687,6 @@ ID,Idaho,16,44,RI,Rhode Island,19,25,406
 ID,Idaho,16,11,DC,District of Columbia,17,31,649
 ID,Idaho,16,10,DE,Delaware,8,16,340
 ID,Idaho,16,16,ID,ID Non-migrants,361042,902633,11933205
-ID,Idaho,16,00,,INTERNAL REVENUE SERVICE,,,
-ID,Idaho,16,00,,STATISTICS OF INCOME,,,
 IL,Illinois,17,96,US+FO,Total Migration-US and Foreign,98259,185949,3302902
 IL,Illinois,17,06,CA,California,9413,19477,345393
 IL,Illinois,17,18,IN,Indiana,6917,12523,200810
@@ -766,8 +740,6 @@ IL,Illinois,17,56,WY,Wyoming,168,337,3916
 IL,Illinois,17,30,MT,Montana,165,339,3355
 IL,Illinois,17,50,VT,Vermont,101,149,2749
 IL,Illinois,17,17,IL,IL Non-migrants,4167897,9264088,170997789
-IL,Illinois,17,00,,INTERNAL REVENUE SERVICE,,,
-IL,Illinois,17,00,,STATISTICS OF INCOME,,,
 IN,Indiana,18,96,US+FO,Total Migration-US and Foreign,60108,123956,1833767
 IN,Indiana,18,17,IL,Illinois,9351,19599,330082
 IN,Indiana,18,39,OH,Ohio,6071,12395,199203
@@ -821,8 +793,6 @@ IN,Indiana,18,10,DE,Delaware,73,168,2550
 IN,Indiana,18,44,RI,Rhode Island,61,121,1750
 IN,Indiana,18,50,VT,Vermont,46,99,1578
 IN,Indiana,18,18,IN,IN Non-migrants,2062717,4672705,75143863
-IN,Indiana,18,00,,INTERNAL REVENUE SERVICE,,,
-IN,Indiana,18,00,,STATISTICS OF INCOME,,,
 IA,Iowa,19,96,US+FO,Total Migration-US and Foreign,29479,59770,793491
 IA,Iowa,19,17,IL,Illinois,3856,7425,109851
 IA,Iowa,19,31,NE,Nebraska,2958,6303,75717
@@ -876,8 +846,6 @@ IA,Iowa,19,44,RI,Rhode Island,26,59,682
 IA,Iowa,19,10,DE,Delaware,26,55,1319
 IA,Iowa,19,50,VT,Vermont,24,53,812
 IA,Iowa,19,19,IA,IA Non-migrants,1005119,2303012,32473732
-IA,Iowa,19,00,,INTERNAL REVENUE SERVICE,,,
-IA,Iowa,19,00,,STATISTICS OF INCOME,,,
 KS,Kansas,20,96,US+FO,Total Migration-US and Foreign,38602,82942,1136582
 KS,Kansas,20,29,MO,Missouri,7952,14775,247683
 KS,Kansas,20,48,TX,Texas,3610,8588,109255
@@ -931,8 +899,6 @@ KS,Kansas,20,44,RI,Rhode Island,45,97,1131
 KS,Kansas,20,33,NH,New Hampshire,44,69,1261
 KS,Kansas,20,50,VT,Vermont,36,71,757
 KS,Kansas,20,20,KS,KS Non-migrants,864768,2001300,31550864
-KS,Kansas,20,00,,INTERNAL REVENUE SERVICE,,,
-KS,Kansas,20,00,,STATISTICS OF INCOME,,,
 KY,Kentucky,21,96,US+FO,Total Migration-US and Foreign,44338,93214,1222911
 KY,Kentucky,21,39,OH,Ohio,6085,12037,169992
 KY,Kentucky,21,18,IN,Indiana,4488,9056,114341
@@ -986,8 +952,6 @@ KY,Kentucky,21,11,DC,District of Columbia,56,94,1921
 KY,Kentucky,21,50,VT,Vermont,54,116,1693
 KY,Kentucky,21,44,RI,Rhode Island,38,74,1104
 KY,Kentucky,21,21,KY,KY Non-migrants,1253675,2847047,39025693
-KY,Kentucky,21,00,,INTERNAL REVENUE SERVICE,,,
-KY,Kentucky,21,00,,STATISTICS OF INCOME,,,
 LA,Louisiana,22,96,US+FO,Total Migration-US and Foreign,40370,83784,1122518
 LA,Louisiana,22,48,TX,Texas,8432,18280,249642
 LA,Louisiana,22,28,MS,Mississippi,3265,6813,82189
@@ -1041,8 +1005,6 @@ LA,Louisiana,22,16,ID,Idaho,53,113,1062
 LA,Louisiana,22,33,NH,New Hampshire,51,85,1429
 LA,Louisiana,22,50,VT,Vermont,22,46,788
 LA,Louisiana,22,22,LA,LA Non-migrants,1342453,3193273,41934457
-LA,Louisiana,22,00,,INTERNAL REVENUE SERVICE,,,
-LA,Louisiana,22,00,,STATISTICS OF INCOME,,,
 ME,Maine,23,96,US+FO,Total Migration-US and Foreign,14206,26922,415152
 ME,Maine,23,25,MA,Massachusetts,2163,3813,70341
 ME,Maine,23,33,NH,New Hampshire,1667,3112,45235
@@ -1096,8 +1058,6 @@ ME,Maine,23,54,WV,West Virginia,23,37,501
 ME,Maine,23,38,ND,North Dakota,20,47,445
 ME,Maine,23,46,SD,South Dakota,13,35,282
 ME,Maine,23,23,ME,ME Non-migrants,439938,966676,14003720
-ME,Maine,23,00,,INTERNAL REVENUE SERVICE,,,
-ME,Maine,23,00,,STATISTICS OF INCOME,,,
 MD,Maryland,24,96,US+FO,Total Migration-US and Foreign,72701,138222,2377035
 MD,Maryland,24,11,DC,District of Columbia,11811,23809,367633
 MD,Maryland,24,51,VA,Virginia,10057,18140,351090
@@ -1151,8 +1111,6 @@ MD,Maryland,24,38,ND,North Dakota,68,140,1553
 MD,Maryland,24,46,SD,South Dakota,55,107,1219
 MD,Maryland,24,56,WY,Wyoming,46,78,1066
 MD,Maryland,24,24,MD,MD Non-migrants,1809607,3931237,76526112
-MD,Maryland,24,00,,INTERNAL REVENUE SERVICE,,,
-MD,Maryland,24,00,,STATISTICS OF INCOME,,,
 MA,Massachusetts,25,96,US+FO,Total Migration-US and Foreign,63020,100813,2190672
 MA,Massachusetts,25,36,NY,New York,7519,11542,271631
 MA,Massachusetts,25,33,NH,New Hampshire,5493,9071,181409
@@ -1206,8 +1164,6 @@ MA,Massachusetts,25,56,WY,Wyoming,64,96,1052
 MA,Massachusetts,25,38,ND,North Dakota,41,83,963
 MA,Massachusetts,25,46,SD,South Dakota,35,56,643
 MA,Massachusetts,25,25,MA,MA Non-migrants,2210021,4555018,92910182
-MA,Massachusetts,25,00,,INTERNAL REVENUE SERVICE,,,
-MA,Massachusetts,25,00,,STATISTICS OF INCOME,,,
 MI,Michigan,26,96,US+FO,Total Migration-US and Foreign,65948,130526,2118884
 MI,Michigan,26,39,OH,Ohio,6215,12637,249491
 MI,Michigan,26,12,FL,Florida,6101,11214,145686
@@ -1261,8 +1217,6 @@ MI,Michigan,26,56,WY,Wyoming,119,228,2715
 MI,Michigan,26,44,RI,Rhode Island,117,230,4061
 MI,Michigan,26,50,VT,Vermont,83,167,2096
 MI,Michigan,26,26,MI,MI Non-migrants,3279699,7306018,130049043
-MI,Michigan,26,00,,INTERNAL REVENUE SERVICE,,,
-MI,Michigan,26,00,,STATISTICS OF INCOME,,,
 MN,Minnesota,27,96,US+FO,Total Migration-US and Foreign,43745,82800,1391650
 MN,Minnesota,27,55,WI,Wisconsin,6125,10118,155790
 MN,Minnesota,27,06,CA,California,3658,7167,124285
@@ -1316,8 +1270,6 @@ MN,Minnesota,27,44,RI,Rhode Island,61,134,2099
 MN,Minnesota,27,54,WV,West Virginia,43,76,1167
 MN,Minnesota,27,10,DE,Delaware,42,83,2985
 MN,Minnesota,27,27,MN,MN Non-migrants,1655033,3722259,65162531
-MN,Minnesota,27,00,,INTERNAL REVENUE SERVICE,,,
-MN,Minnesota,27,00,,STATISTICS OF INCOME,,,
 MS,Mississippi,28,96,US+FO,Total Migration-US and Foreign,31420,67454,793569
 MS,Mississippi,28,47,TN,Tennessee,4246,8858,114488
 MS,Mississippi,28,22,LA,Louisiana,3896,8553,102683
@@ -1371,8 +1323,6 @@ MS,Mississippi,28,33,NH,New Hampshire,42,76,928
 MS,Mississippi,28,10,DE,Delaware,35,78,1198
 MS,Mississippi,28,50,VT,Vermont,16,23,447
 MS,Mississippi,28,28,MS,MS Non-migrants,846712,1995819,23421168
-MS,Mississippi,28,00,,INTERNAL REVENUE SERVICE,,,
-MS,Mississippi,28,00,,STATISTICS OF INCOME,,,
 MO,Missouri,29,96,US+FO,Total Migration-US and Foreign,63759,130307,1902985
 MO,Missouri,29,20,KS,Kansas,8968,16914,265949
 MO,Missouri,29,17,IL,Illinois,7868,14831,245229
@@ -1426,8 +1376,6 @@ MO,Missouri,29,10,DE,Delaware,78,168,3619
 MO,Missouri,29,44,RI,Rhode Island,49,103,1755
 MO,Missouri,29,50,VT,Vermont,39,83,1296
 MO,Missouri,29,29,MO,MO Non-migrants,1833635,4112880,63140972
-MO,Missouri,29,00,,INTERNAL REVENUE SERVICE,,,
-MO,Missouri,29,00,,STATISTICS OF INCOME,,,
 MT,Montana,30,96,US+FO,Total Migration-US and Foreign,16628,33630,416287
 MT,Montana,30,06,CA,California,2358,4753,67051
 MT,Montana,30,53,WA,Washington,2250,4594,53709
@@ -1481,8 +1429,6 @@ MT,Montana,30,11,DC,District of Columbia,27,34,891
 MT,Montana,30,10,DE,Delaware,19,32,575
 MT,Montana,30,44,RI,Rhode Island,9,20,302
 MT,Montana,30,30,MT,MT Non-migrants,288371,657300,8370842
-MT,Montana,30,00,,INTERNAL REVENUE SERVICE,,,
-MT,Montana,30,00,,STATISTICS OF INCOME,,,
 NE,Nebraska,31,96,US+FO,Total Migration-US and Foreign,21682,46321,580510
 NE,Nebraska,31,19,IA,Iowa,3034,5745,75933
 NE,Nebraska,31,06,CA,California,2299,5453,53289
@@ -1536,8 +1482,6 @@ NE,Nebraska,31,54,WV,West Virginia,23,46,632
 NE,Nebraska,31,50,VT,Vermont,16,40,402
 NE,Nebraska,31,10,DE,Delaware,10,19,388
 NE,Nebraska,31,31,NE,NE Non-migrants,584531,1349307,19144270
-NE,Nebraska,31,00,,INTERNAL REVENUE SERVICE,,,
-NE,Nebraska,31,00,,STATISTICS OF INCOME,,,
 NV,Nevada,32,96,US+FO,Total Migration-US and Foreign,54030,105624,1607344
 NV,Nevada,32,06,CA,California,22514,45900,683264
 NV,Nevada,32,04,AZ,Arizona,2946,5747,78756
@@ -1591,8 +1535,6 @@ NV,Nevada,32,11,DC,District of Columbia,50,69,1627
 NV,Nevada,32,10,DE,Delaware,46,85,1202
 NV,Nevada,32,50,VT,Vermont,36,66,1441
 NV,Nevada,32,32,NV,NV Non-migrants,514089,1093311,18993276
-NV,Nevada,32,00,,INTERNAL REVENUE SERVICE,,,
-NV,Nevada,32,00,,STATISTICS OF INCOME,,,
 NH,New Hampshire,33,96,US+FO,Total Migration-US and Foreign,22332,40986,757418
 NH,New Hampshire,33,25,MA,Massachusetts,8184,14904,281595
 NH,New Hampshire,33,23,ME,Maine,1880,3234,47744
@@ -1646,8 +1588,6 @@ NH,New Hampshire,33,16,ID,Idaho,22,38,684
 NH,New Hampshire,33,46,SD,South Dakota,15,40,298
 NH,New Hampshire,33,38,ND,North Dakota,12,25,282
 NH,New Hampshire,33,33,NH,NH Non-migrants,421553,926047,16442295
-NH,New Hampshire,33,00,,INTERNAL REVENUE SERVICE,,,
-NH,New Hampshire,33,00,,STATISTICS OF INCOME,,,
 NJ,New Jersey,34,96,US+FO,Total Migration-US and Foreign,76092,144626,3168906
 NJ,New Jersey,34,36,NY,New York,25782,51621,1243932
 NJ,New Jersey,34,42,PA,Pennsylvania,12167,22198,457080
@@ -1701,8 +1641,6 @@ NJ,New Jersey,34,16,ID,Idaho,49,101,1287
 NJ,New Jersey,34,46,SD,South Dakota,41,84,1165
 NJ,New Jersey,34,49,UT,Utah,21,60,2492
 NJ,New Jersey,34,34,NJ,NJ Non-migrants,2899116,6262578,134313614
-NJ,New Jersey,34,00,,INTERNAL REVENUE SERVICE,,,
-NJ,New Jersey,34,00,,STATISTICS OF INCOME,,,
 NM,New Mexico,35,96,US+FO,Total Migration-US and Foreign,34744,73363,960135
 NM,New Mexico,35,48,TX,Texas,6544,15163,172981
 NM,New Mexico,35,06,CA,California,4909,10041,147157
@@ -1756,8 +1694,6 @@ NM,New Mexico,35,54,WV,West Virginia,50,96,1328
 NM,New Mexico,35,10,DE,Delaware,26,53,883
 NM,New Mexico,35,25,MA,Massachusetts,18,-38,1744
 NM,New Mexico,35,35,NM,NM Non-migrants,540730,1254033,16123297
-NM,New Mexico,35,00,,INTERNAL REVENUE SERVICE,,,
-NM,New Mexico,35,00,,STATISTICS OF INCOME,,,
 NY,New York,36,96,US+FO,Total Migration-US and Foreign,114890,189208,3910592
 NY,New York,36,34,NJ,New Jersey,16394,27559,757169
 NY,New York,36,57,FR,Foreign,11818,16648,332374
@@ -1810,8 +1746,6 @@ NY,New York,36,16,ID,Idaho,135,228,2924
 NY,New York,36,38,ND,North Dakota,93,163,2118
 NY,New York,36,46,SD,South Dakota,88,150,1543
 NY,New York,36,36,NY,NY Non-migrants,6131293,13111543,250932130
-NY,New York,36,00,,INTERNAL REVENUE SERVICE,,,
-NY,New York,36,00,,STATISTICS OF INCOME,,,
 NC,North Carolina,37,96,US+FO,Total Migration-US and Foreign,118754,240838,3682618
 NC,North Carolina,37,12,FL,Florida,12157,25555,373074
 NC,North Carolina,37,51,VA,Virginia,11697,23344,353444
@@ -1865,8 +1799,6 @@ NC,North Carolina,37,30,MT,Montana,127,256,2265
 NC,North Carolina,37,56,WY,Wyoming,125,219,2496
 NC,North Carolina,37,46,SD,South Dakota,117,250,2775
 NC,North Carolina,37,37,NC,NC Non-migrants,2524105,5539849,83477013
-NC,North Carolina,37,00,,INTERNAL REVENUE SERVICE,,,
-NC,North Carolina,37,00,,STATISTICS OF INCOME,,,
 ND,North Dakota,38,96,US+FO,Total Migration-US and Foreign,10764,21648,235845
 ND,North Dakota,38,27,MN,Minnesota,2842,4770,57356
 ND,North Dakota,38,57,FR,Foreign,1017,2124,15486
@@ -1920,8 +1852,6 @@ ND,North Dakota,38,50,VT,Vermont,8,10,97
 ND,North Dakota,38,11,DC,District of Columbia,8,20,410
 ND,North Dakota,38,10,DE,Delaware,6,15,89
 ND,North Dakota,38,38,ND,ND Non-migrants,226177,522759,7197489
-ND,North Dakota,38,00,,INTERNAL REVENUE SERVICE,,,
-ND,North Dakota,38,00,,STATISTICS OF INCOME,,,
 OH,Ohio,39,96,US+FO,Total Migration-US and Foreign,85201,168029,2714495
 OH,Ohio,39,12,FL,Florida,7429,14018,185337
 OH,Ohio,39,42,PA,Pennsylvania,5750,10942,191553
@@ -1975,8 +1905,6 @@ OH,Ohio,39,56,WY,Wyoming,126,267,3477
 OH,Ohio,39,50,VT,Vermont,113,202,2911
 OH,Ohio,39,46,SD,South Dakota,111,250,2864
 OH,Ohio,39,39,OH,OH Non-migrants,4143124,8714169,141617715
-OH,Ohio,39,00,,INTERNAL REVENUE SERVICE,,,
-OH,Ohio,39,00,,STATISTICS OF INCOME,,,
 OK,Oklahoma,40,96,US+FO,Total Migration-US and Foreign,41632,91338,1081952
 OK,Oklahoma,40,48,TX,Texas,9117,20400,265159
 OK,Oklahoma,40,06,CA,California,4388,9750,115528
@@ -2030,8 +1958,6 @@ OK,Oklahoma,40,11,DC,District of Columbia,43,60,2010
 OK,Oklahoma,40,44,RI,Rhode Island,31,59,689
 OK,Oklahoma,40,50,VT,Vermont,21,39,450
 OK,Oklahoma,40,40,OK,OK Non-migrants,1023111,2357315,30684607
-OK,Oklahoma,40,00,,INTERNAL REVENUE SERVICE,,,
-OK,Oklahoma,40,00,,STATISTICS OF INCOME,,,
 OR,Oregon,41,96,US+FO,Total Migration-US and Foreign,51743,100761,1448735
 OR,Oregon,41,06,CA,California,17342,36169,529284
 OR,Oregon,41,53,WA,Washington,9479,17835,242935
@@ -2085,8 +2011,6 @@ OR,Oregon,41,44,RI,Rhode Island,54,92,1499
 OR,Oregon,41,10,DE,Delaware,33,57,1117
 OR,Oregon,41,54,WV,West Virginia,29,71,769
 OR,Oregon,41,41,OR,OR Non-migrants,1037001,2302911,35869257
-OR,Oregon,41,00,,INTERNAL REVENUE SERVICE,,,
-OR,Oregon,41,00,,STATISTICS OF INCOME,,,
 PA,Pennsylvania,42,96,US+FO,Total Migration-US and Foreign,87531,167845,3029618
 PA,Pennsylvania,42,34,NJ,New Jersey,13266,24710,521843
 PA,Pennsylvania,42,36,NY,New York,10910,21713,393862
@@ -2140,8 +2064,6 @@ PA,Pennsylvania,42,38,ND,North Dakota,110,216,2808
 PA,Pennsylvania,42,56,WY,Wyoming,98,193,2384
 PA,Pennsylvania,42,46,SD,South Dakota,84,176,2149
 PA,Pennsylvania,42,42,PA,PA Non-migrants,4367990,9466116,159378328
-PA,Pennsylvania,42,00,,INTERNAL REVENUE SERVICE,,,
-PA,Pennsylvania,42,00,,STATISTICS OF INCOME,,,
 RI,Rhode Island,44,96,US+FO,Total Migration-US and Foreign,11052,19892,357876
 RI,Rhode Island,44,25,MA,Massachusetts,2951,4894,95185
 RI,Rhode Island,44,09,CT,Connecticut,1089,1828,42468
@@ -2195,8 +2117,6 @@ RI,Rhode Island,44,56,WY,Wyoming,8,9,417
 RI,Rhode Island,44,38,ND,North Dakota,4,4,44
 RI,Rhode Island,44,46,SD,South Dakota,3,6,75
 RI,Rhode Island,44,44,RI,RI Non-migrants,350752,732896,12864202
-RI,Rhode Island,44,00,,INTERNAL REVENUE SERVICE,,,
-RI,Rhode Island,44,00,,STATISTICS OF INCOME,,,
 SC,South Carolina,45,96,US+FO,Total Migration-US and Foreign,53951,111230,1671854
 SC,South Carolina,45,37,NC,North Carolina,8552,17296,250120
 SC,South Carolina,45,13,GA,Georgia,5354,10970,157324
@@ -2250,8 +2170,6 @@ SC,South Carolina,45,46,SD,South Dakota,65,137,1414
 SC,South Carolina,45,30,MT,Montana,57,136,1956
 SC,South Carolina,45,56,WY,Wyoming,56,125,978
 SC,South Carolina,45,45,SC,SC Non-migrants,1259164,2818102,39129135
-SC,South Carolina,45,00,,INTERNAL REVENUE SERVICE,,,
-SC,South Carolina,45,00,,STATISTICS OF INCOME,,,
 SD,South Dakota,46,96,US+FO,Total Migration-US and Foreign,11739,24079,294602
 SD,South Dakota,46,27,MN,Minnesota,1643,3051,41891
 SD,South Dakota,46,19,IA,Iowa,1150,2117,32226
@@ -2305,8 +2223,6 @@ SD,South Dakota,46,11,DC,District of Columbia,11,16,311
 SD,South Dakota,46,10,DE,Delaware,11,18,277
 SD,South Dakota,46,50,VT,Vermont,10,17,187
 SD,South Dakota,46,46,SD,SD Non-migrants,252917,589221,7654907
-SD,South Dakota,46,00,,INTERNAL REVENUE SERVICE,,,
-SD,South Dakota,46,00,,STATISTICS OF INCOME,,,
 TN,Tennessee,47,96,US+FO,Total Migration-US and Foreign,77631,161880,2304468
 TN,Tennessee,47,12,FL,Florida,6760,14137,178362
 TN,Tennessee,47,13,GA,Georgia,6130,12331,181717
@@ -2360,8 +2276,6 @@ TN,Tennessee,47,16,ID,Idaho,104,235,3311
 TN,Tennessee,47,46,SD,South Dakota,77,164,1955
 TN,Tennessee,47,38,ND,North Dakota,76,161,1673
 TN,Tennessee,47,47,TN,TN Non-migrants,1820944,4049108,60555731
-TN,Tennessee,47,00,,INTERNAL REVENUE SERVICE,,,
-TN,Tennessee,47,00,,STATISTICS OF INCOME,,,
 TX,Texas,48,96,US+FO,Total Migration-US and Foreign,188255,403797,6061572
 TX,Texas,48,06,CA,California,24328,55266,838274
 TX,Texas,48,57,FR,Foreign,15695,31213,424705
@@ -2415,8 +2329,6 @@ TX,Texas,48,10,DE,Delaware,359,789,13950
 TX,Texas,48,44,RI,Rhode Island,308,616,11554
 TX,Texas,48,50,VT,Vermont,205,399,8127
 TX,Texas,48,48,TX,TX Non-migrants,5931917,14078834,197666408
-TX,Texas,48,00,,INTERNAL REVENUE SERVICE,,,
-TX,Texas,48,00,,STATISTICS OF INCOME,,,
 UT,Utah,49,96,US+FO,Total Migration-US and Foreign,27267,60890,819012
 UT,Utah,49,06,CA,California,6599,15578,221620
 UT,Utah,49,16,ID,Idaho,1893,4084,37687
@@ -2470,8 +2382,6 @@ UT,Utah,49,10,DE,Delaware,32,66,1196
 UT,Utah,49,11,DC,District of Columbia,31,59,2055
 UT,Utah,49,44,RI,Rhode Island,26,43,475
 UT,Utah,49,49,UT,UT Non-migrants,563485,1533247,20174792
-UT,Utah,49,00,,INTERNAL REVENUE SERVICE,,,
-UT,Utah,49,00,,STATISTICS OF INCOME,,,
 VT,Vermont,50,96,US+FO,Total Migration-US and Foreign,9362,16541,289843
 VT,Vermont,50,36,NY,New York,1531,2750,57779
 VT,Vermont,50,25,MA,Massachusetts,1203,1935,34052
@@ -2525,8 +2435,6 @@ VT,Vermont,50,31,NE,Nebraska,11,18,200
 VT,Vermont,50,38,ND,North Dakota,11,28,184
 VT,Vermont,50,46,SD,South Dakota,6,11,147
 VT,Vermont,50,50,VT,VT Non-migrants,211318,461339,6964029
-VT,Vermont,50,00,,INTERNAL REVENUE SERVICE,,,
-VT,Vermont,50,00,,STATISTICS OF INCOME,,,
 VA,Virginia,51,96,US+FO,Total Migration-US and Foreign,117269,235748,3878058
 VA,Virginia,51,24,MD,Maryland,11730,21192,418930
 VA,Virginia,51,57,FR,Foreign,11575,24423,339168
@@ -2580,8 +2488,6 @@ VA,Virginia,51,46,SD,South Dakota,143,341,4262
 VA,Virginia,51,56,WY,Wyoming,129,244,3020
 VA,Virginia,51,38,ND,North Dakota,116,262,3192
 VA,Virginia,51,51,VA,VA Non-migrants,2310502,5039502,88518393
-VA,Virginia,51,00,,INTERNAL REVENUE SERVICE,,,
-VA,Virginia,51,00,,STATISTICS OF INCOME,,,
 WA,Washington,53,96,US+FO,Total Migration-US and Foreign,87044,173899,2623117
 WA,Washington,53,06,CA,California,21347,45213,724388
 WA,Washington,53,41,OR,Oregon,9830,19062,289965
@@ -2635,8 +2541,6 @@ WA,Washington,53,50,VT,Vermont,121,164,3074
 WA,Washington,53,54,WV,West Virginia,99,186,2133
 WA,Washington,53,10,DE,Delaware,88,185,2921
 WA,Washington,53,53,WA,WA Non-migrants,1869461,4113702,68114978
-WA,Washington,53,00,,INTERNAL REVENUE SERVICE,,,
-WA,Washington,53,00,,STATISTICS OF INCOME,,,
 WV,West Virginia,54,96,US+FO,Total Migration-US and Foreign,18546,38445,476835
 WV,West Virginia,54,39,OH,Ohio,2680,5394,58776
 WV,West Virginia,54,51,VA,Virginia,2449,5126,66688
@@ -2690,8 +2594,6 @@ WV,West Virginia,54,44,RI,Rhode Island,20,48,733
 WV,West Virginia,54,30,MT,Montana,19,46,401
 WV,West Virginia,54,38,ND,North Dakota,14,35,279
 WV,West Virginia,54,54,WV,WV Non-migrants,573476,1310487,17619458
-WV,West Virginia,54,00,,INTERNAL REVENUE SERVICE,,,
-WV,West Virginia,54,00,,STATISTICS OF INCOME,,,
 WI,Wisconsin,55,96,US+FO,Total Migration-US and Foreign,43035,86128,1363544
 WI,Wisconsin,55,17,IL,Illinois,9190,18848,328354
 WI,Wisconsin,55,27,MN,Minnesota,5663,10414,166317
@@ -2745,8 +2647,6 @@ WI,Wisconsin,55,44,RI,Rhode Island,60,128,1849
 WI,Wisconsin,55,10,DE,Delaware,59,138,2668
 WI,Wisconsin,55,50,VT,Vermont,41,83,1588
 WI,Wisconsin,55,55,WI,WI Non-migrants,1874042,4186492,69775540
-WI,Wisconsin,55,00,,INTERNAL REVENUE SERVICE,,,
-WI,Wisconsin,55,00,,STATISTICS OF INCOME,,,
 WY,Wyoming,56,96,US+FO,Total Migration-US and Foreign,11376,23467,305093
 WY,Wyoming,56,08,CO,Colorado,1595,3297,44005
 WY,Wyoming,56,06,CA,California,1046,2147,29293
@@ -2800,8 +2700,6 @@ WY,Wyoming,56,44,RI,Rhode Island,19,37,1095
 WY,Wyoming,56,11,DC,District of Columbia,12,14,291
 WY,Wyoming,56,10,DE,Delaware,11,26,236
 WY,Wyoming,56,56,WY,WY Non-migrants,162135,384048,5614451
-WY,Wyoming,56,00,,INTERNAL REVENUE SERVICE,,,
-WY,Wyoming,56,00,,STATISTICS OF INCOME,,,
 FR,Foreign,57,96,US+FO,Total Migration-US and Foreign,112959,225336,3288310
 FR,Foreign,57,06,CA,California,14708,28562,433961
 FR,Foreign,57,48,TX,Texas,9320,19341,262843
@@ -2855,5 +2753,3 @@ FR,Foreign,57,54,WV,West Virginia,327,550,5892
 FR,Foreign,57,56,WY,Wyoming,259,489,5381
 FR,Foreign,57,50,VT,Vermont,200,310,4815
 FR,Foreign,57,57,FR,Foreign,386664,821043,13210417
-FR,Foreign,57,00,,INTERNAL REVENUE SERVICE,,,
-FR,Foreign,57,00,,STATISTICS OF INCOME,,,

@@ -2032,21 +2032,21 @@ AK,Alaska,02,240,Southeast Fairbanks Census Area,59,003,DS,,Other flows - Midwes
 AK,Alaska,02,240,Southeast Fairbanks Census Area,59,005,DS,,Other flows - South,35,87,2561
 AK,Alaska,02,240,Southeast Fairbanks Census Area,59,007,DS,,Other flows - West,62,154,3307
 AK,Alaska,02,240,Southeast Fairbanks Census Area,57,009,FR,Foreign,Aggregate (county 9),-1,-1,-1
-,,02,261,,96,000,AK,Total Migration-US and Foreign,Valdez-Cordova Census Area Total Migration-US and Foreign,325,623,16802
-,,02,261,,97,000,AK,Total Migration-US,Valdez-Cordova Census Area Total Migration-US,325,623,16802
-,,02,261,,97,001,AK,Total Migration-US,Valdez-Cordova Census Area Total Migration-Same State,142,278,7810
-,,02,261,,97,003,AK,Total Migration-US,Valdez-Cordova Census Area Total Migration-Different State,183,345,8992
-,,02,261,,98,000,AK,Total Migration-Foreign,Valdez-Cordova Census Area Total Migration-Foreign,-1,-1,-1
-,,02,261,,02,261,AK,Alaska,Non-migrants,3598,7364,277881
-,,02,261,,02,020,AK,Alaska,Anchorage Municipality,58,105,2612
-,,02,261,,02,170,AK,Alaska,Matanuska-Susitna Borough,22,45,1556
-,,02,261,,58,000,SS,,Total (State Aggregate),62,128,3643
-,,02,261,,59,000,DS,,Total (State Aggregate),183,345,8992
-,,02,261,,59,001,DS,,Other flows - Northeast,-1,-1,-1
-,,02,261,,59,003,DS,,Other flows - Midwest,30,67,1535
-,,02,261,,59,005,DS,,Other flows - South,55,110,2801
-,,02,261,,59,007,DS,,Other flows - West,98,168,4655
-,,02,261,,57,009,FR,Foreign,Aggregate (county 9),-1,-1,-1
+AK,Alaska,02,261,Valdez-Cordova Census Area,96,000,AK,Total Migration-US and Foreign,Valdez-Cordova Census Area Total Migration-US and Foreign,325,623,16802
+AK,Alaska,02,261,Valdez-Cordova Census Area,97,000,AK,Total Migration-US,Valdez-Cordova Census Area Total Migration-US,325,623,16802
+AK,Alaska,02,261,Valdez-Cordova Census Area,97,001,AK,Total Migration-US,Valdez-Cordova Census Area Total Migration-Same State,142,278,7810
+AK,Alaska,02,261,Valdez-Cordova Census Area,97,003,AK,Total Migration-US,Valdez-Cordova Census Area Total Migration-Different State,183,345,8992
+AK,Alaska,02,261,Valdez-Cordova Census Area,98,000,AK,Total Migration-Foreign,Valdez-Cordova Census Area Total Migration-Foreign,-1,-1,-1
+AK,Alaska,02,261,Valdez-Cordova Census Area,02,261,AK,Alaska,Non-migrants,3598,7364,277881
+AK,Alaska,02,261,Valdez-Cordova Census Area,02,020,AK,Alaska,Anchorage Municipality,58,105,2612
+AK,Alaska,02,261,Valdez-Cordova Census Area,02,170,AK,Alaska,Matanuska-Susitna Borough,22,45,1556
+AK,Alaska,02,261,Valdez-Cordova Census Area,58,000,SS,,Total (State Aggregate),62,128,3643
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,000,DS,,Total (State Aggregate),183,345,8992
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,001,DS,,Other flows - Northeast,-1,-1,-1
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,003,DS,,Other flows - Midwest,30,67,1535
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,005,DS,,Other flows - South,55,110,2801
+AK,Alaska,02,261,Valdez-Cordova Census Area,59,007,DS,,Other flows - West,98,168,4655
+AK,Alaska,02,261,Valdez-Cordova Census Area,57,009,FR,Foreign,Aggregate (county 9),-1,-1,-1
 AK,Alaska,02,275,Wrangell City and Borough,96,000,AK,Total Migration-US and Foreign,Wrangell City and Borough Total Migration-US and Foreign,51,92,3255
 AK,Alaska,02,275,Wrangell City and Borough,97,000,AK,Total Migration-US,Wrangell City and Borough Total Migration-US,51,92,3255
 AK,Alaska,02,275,Wrangell City and Borough,97,001,AK,Total Migration-US,Wrangell City and Borough Total Migration-Same State,25,47,1741

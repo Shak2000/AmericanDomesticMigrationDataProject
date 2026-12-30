@@ -38,7 +38,7 @@ let dbQueryQueue = Promise.resolve();
  * Open (or reopen) the sql.js-httpvfs worker connection against the chunked
  * remote database.
  */
-const DB_LENGTH_BYTES = 1055498240;
+const DB_LENGTH_BYTES = 1049649152;
 
 async function openDbWorker() {
     const worker = await createDbWorker(
@@ -100,14 +100,14 @@ async function queryDb(sql) {
  */
 const YEARS = [
     '9091', '9192', '9293', '9394', '9495', '9596', '9697', '9798', '9899', '9900', '0001', '0102', '0203', '0304', '0405', '0506', '0607', '0708', '0809', '0910', '1011', '1112', '1213', '1314', '1415',
-    '1516', '1617', '1718', '1819', '1920', '2021', '2122', '2223'
+    '1516', '1617', '1718', '1819', '1920', '2021', '2122', '2223', '2324'
 ];
 
 /** Human-readable labels for each year tag. */
 const YEAR_LABELS = {
     '9091': '1990–1991', '9192': '1991–1992', '9293': '1992–1993', '9394': '1993–1994', '9495': '1994–1995', '9596': '1995–1996', '9697': '1996–1997', '9798': '1997–1998', '9899': '1998–1999', '9900': '1999–2000', '0001': '2000–2001', '0102': '2001–2002', '0203': '2002–2003', '0304': '2003–2004', '0405': '2004–2005', '0506': '2005–2006', '0607': '2006–2007', '0708': '2007–2008', '0809': '2008–2009', '0910': '2009–2010', '1011': '2010–2011', '1112': '2011–2012', '1213': '2012–2013',
     '1314': '2013–2014', '1415': '2014–2015', '1516': '2015–2016', '1617': '2016–2017', '1718': '2017–2018',
-    '1819': '2018–2019', '1920': '2019–2020', '2021': '2020–2021', '2122': '2021–2022', '2223': '2022–2023'
+    '1819': '2018–2019', '1920': '2019–2020', '2021': '2020–2021', '2122': '2021–2022', '2223': '2022–2023', '2324': '2023–2024'
 };
 
 /**
@@ -133,8 +133,10 @@ const FIPS_TOTAL_FOREIGN = '98';  // Foreign only
  * State-level FIPS codes that represent IRS aggregate rows, not real geographies.
  * Rows with these FIPS codes are excluded from map rendering but included in
  * the flow map so that metric computations can access them.
+ * '00' is the whole United States (treating it as a state would count every
+ * move twice in the national totals); '63' is regional subtotals, 1992–95.
  */
-const SPECIAL_STATE_FIPS = new Set(['57', '58', '59', '96', '97', '98']);
+const SPECIAL_STATE_FIPS = new Set(['00', '57', '58', '59', '63', '96', '97', '98']);
 
 /**
  * County-level codes used by the IRS for aggregate rows.
@@ -576,25 +578,23 @@ async function loadStateData() {
 }
 
 /**
- * Load county-level metadata (lazily, on first use of county view).
- * Instead of downloading 440MB of county flow data, we just query the DISTINCT
- * counties for one year to populate the combobox metadata.
+ * Load the counties offered in the trend charts' search boxes.
+ * The `counties` table lists every county with data in any year, so places that
+ * no longer exist can be charted too: Connecticut's 8 counties for the years up
+ * to 2020–21, next to the 9 planning regions that replaced them, for example.
  */
 function loadCountyData() {
     if (countyDataLoaded) return Promise.resolve();
     if (countyDataLoading) return countyDataLoading;
 
     console.log('[Data] Loading county metadata from VFS …');
-    countyDataLoading = queryDb("SELECT DISTINCT y1_statefips, y1_countyfips, y1_state, y1_state_name, y1_county_name FROM county_flows WHERE year='2122' AND direction='outflow'").then(rows => {
+    countyDataLoading = queryDb('SELECT * FROM counties').then(rows => {
         for (const row of rows) {
-            const key = `${row.y1_statefips}_${row.y1_countyfips}`;
-            if (isRealCounty(row.y1_statefips, row.y1_countyfips)) {
-                countyMeta[key] = {
-                    countyName: row.y1_county_name,
-                    statePostal: row.y1_state,
-                    stateName: row.y1_state_name
-                };
-            }
+            countyMeta[`${row.statefips}_${row.countyfips}`] = {
+                countyName: row.county_name,
+                statePostal: row.state,
+                stateName: row.state_name
+            };
         }
         countyDataLoaded = true;
         console.log(`[Data] County metadata ready — ${rows.length.toLocaleString()} counties`);
@@ -1266,7 +1266,7 @@ function getMetricLabel(metricKey) {
  */
 const appState = {
     level: 'state',
-    yearIndex: 32,
+    yearIndex: YEARS.length - 1, // open on the latest year
     metricCategory: 'pop',
     metric: 'pop_inflow',
     primaryRegion: null,
@@ -1287,9 +1287,49 @@ function currentYear() {
 ═══════════════════════════════════════════════════════════════════════════ */
 
 /**
+ * Counties redrawn since 2017, the vintage of the us-atlas map. From the tax
+ * year `from` on, the IRS reports the new areas instead of the `replaced` ones,
+ * so the map has to switch shapes too. In chronological order.
+ */
+const REDRAWN_COUNTIES = [
+    // Alaska: Valdez-Cordova was split into Chugach and Copper River
+    { state: '02', from: '1920', replaced: ['02_261'] },
+    // Connecticut: 8 counties became 9 planning regions
+    {
+        state: '09', from: '2122',
+        replaced: ['09_001', '09_003', '09_005', '09_007', '09_009', '09_011', '09_013', '09_015']
+    },
+];
+
+/** Shapes of the new areas, in the same format as us-atlas (see README). */
+const REDRAWN_COUNTIES_URL = 'data/geo/redrawn-counties-10m.json';
+
+/**
+ * Areas that were split up or merged into a neighbour before 2017, so us-atlas
+ * doesn't have them. For the tax years `from` to `until`, the `added` shapes
+ * take the place of the `replaced` ones. A county that is on both sides had a
+ * different outline back then.
+ */
+const FORMER_COUNTIES = [
+    // Alaska: Skagway-Yakutat-Angoon, later Skagway-Hoonah-Angoon, later Hoonah-Angoon
+    { from: '9091', until: '9394', replaced: ['02_105', '02_230', '02_261', '02_282'], added: ['02_231', '02_261'] },
+    { from: '9495', until: '0607', replaced: ['02_105', '02_230'], added: ['02_232'] },
+    { from: '0708', until: '0708', replaced: ['02_105'], added: ['02_105'] },
+    // Alaska: Prince of Wales-Outer Ketchikan and Wrangell-Petersburg
+    { from: '9091', until: '0708', replaced: ['02_130', '02_195', '02_198', '02_275'], added: ['02_130', '02_201', '02_280'] },
+    // Virginia: cities that became part of the county around them
+    { from: '9091', until: '9495', replaced: ['51_083'], added: ['51_083', '51_780'] }, // South Boston
+    { from: '9091', until: '0001', replaced: ['51_005'], added: ['51_005', '51_560'] }, // Clifton Forge
+    { from: '9091', until: '1213', replaced: ['51_019'], added: ['51_019', '51_515'] }, // Bedford
+];
+
+/** Shapes of the areas in FORMER_COUNTIES, in the same format as us-atlas (see README). */
+const FORMER_COUNTIES_URL = 'data/geo/former-counties-10m.json';
+
+/**
  * TopoJSON → GeoJSON cache.
  * geoCache['state']  → { features, stateMesh, nationMesh }
- * geoCache['county'] → { features, stateMesh, countyMesh, nationMesh }
+ * geoCache['county'] → { features, stateMesh, nationMesh, forYear(year) }
  *
  * Populated lazily. State geo is fetched on first renderMap() call;
  * county geo is fetched the first time the user switches to county view.
@@ -1318,10 +1358,10 @@ let mapRenderGen = 0;     // monotonically increasing; prevents stale renders
  * State  fipsKey = zero-padded 2-char state FIPS, e.g. "01"
  * County fipsKey = "${sf}_${cf}", e.g. "01_073" for Jefferson Co., AL
  *
- * Also builds three border meshes for the border layer:
+ * Also builds two border meshes for the border layer:
  * stateMesh  — internal state boundaries (adjacent pairs only)
- * countyMesh — internal county boundaries (county mode only)
  * nationMesh — outer U.S. boundary
+ * County shapes and their borders depend on the year: see countyShapesByYear.
  */
 async function loadGeoData(level) {
     if (geoCache[level]) return geoCache[level];
@@ -1331,12 +1371,25 @@ async function loadGeoData(level) {
         : 'https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json';
 
     console.log(`[Geo] Fetching ${level} TopoJSON from CDN…`);
+    // Few areas were ever redrawn, so the map still works (with those areas
+    // left blank in some years) if the files with their shapes can't be loaded.
+    const loadOptional = (shapesUrl, what) => d3.json(shapesUrl).catch(err => {
+        console.error(`[Geo] Could not load ${what} counties: ${err.message}`);
+        return null;
+    });
+    const otherYearsRequest = level === 'county'
+        ? Promise.all([
+            loadOptional(REDRAWN_COUNTIES_URL, 'redrawn'),
+            loadOptional(FORMER_COUNTIES_URL, 'former'),
+        ])
+        : null;
     let topo;
     try {
         topo = await d3.json(url);
     } catch (err) {
         throw new Error(`[Geo] CDN fetch failed for ${level}: ${err.message}`);
     }
+    const otherYearsTopos = await otherYearsRequest;
 
     // ── Convert to GeoJSON ──────────────────────────────────────────────────────────────
     const featureKey = level === 'state' ? 'states' : 'counties';
@@ -1344,11 +1397,7 @@ async function loadGeoData(level) {
 
     // Attach .fipsKey for O(1) metric lookup in renderMap (M4.2)
     geoJson.features.forEach(f => {
-        const padLen = level === 'state' ? 2 : 5;
-        const raw = String(f.id).padStart(padLen, '0');
-        f.fipsKey = level === 'state'
-            ? raw
-            : `${raw.slice(0, 2)}_${raw.slice(2)}`;
+        f.fipsKey = level === 'state' ? String(f.id).padStart(2, '0') : countyShapeKey(f);
     });
 
     // ── Build border meshes ─────────────────────────────────────────────────────────
@@ -1357,9 +1406,7 @@ async function loadGeoData(level) {
 
     const result = { features: geoJson, stateMesh, nationMesh };
     if (level === 'county') {
-        result.countyMesh = topojson.mesh(
-            topo, topo.objects.counties, (a, b) => a !== b
-        );
+        result.forYear = countyShapesByYear(topo, geoJson.features, ...otherYearsTopos);
     }
 
     geoCache[level] = result;
@@ -1368,6 +1415,77 @@ async function loadGeoData(level) {
         `${geoJson.features.length.toLocaleString()} features`
     );
     return result;
+}
+
+/** "sf_cf" key of a us-atlas county shape, whose id is a 5-digit FIPS code. */
+function countyShapeKey(shape) {
+    const raw = String(shape.id).padStart(5, '0');
+    return `${raw.slice(0, 2)}_${raw.slice(2)}`;
+}
+
+/**
+ * countyShapesByYear(topo, baseFeatures, redrawnTopo, formerTopo) → function(year)
+ *
+ * Returns a function giving the { features, countyMesh } to draw for a tax
+ * year: the base map, with every REDRAWN_COUNTIES and FORMER_COUNTIES area
+ * that applies to that year swapped in. countyMesh is the internal county
+ * boundaries. redrawnTopo and formerTopo are null if they couldn't be loaded.
+ */
+function countyShapesByYear(topo, baseFeatures, redrawnTopo, formerTopo) {
+    const shapesIn = source => {
+        const shapes = source ? topojson.feature(source, source.objects.counties).features : [];
+        shapes.forEach(f => { f.fipsKey = countyShapeKey(f); });
+        return shapes;
+    };
+    const newFeatures = shapesIn(redrawnTopo);
+    const formerFeatures = shapesIn(formerTopo);
+
+    const cache = {}; // swaps made → shapes
+    return year => {
+        const y = YEARS.indexOf(year);
+        const redraws = redrawnTopo
+            ? REDRAWN_COUNTIES.filter(r => y >= YEARS.indexOf(r.from))
+            : [];
+        const former = formerTopo
+            ? FORMER_COUNTIES.filter(r => y >= YEARS.indexOf(r.from) && y <= YEARS.indexOf(r.until))
+            : [];
+        const swaps = [...redraws, ...former];
+        const cacheKey = swaps.map(r => `${r.from} ${r.replaced[0]}`).join();
+        if (cache[cacheKey]) return cache[cacheKey];
+
+        const gone = new Set(swaps.flatMap(r => r.replaced));
+        const newStates = new Set(redraws.map(r => r.state));
+        const formerKeys = new Set(former.flatMap(r => r.added));
+        const stateOf = shape => countyShapeKey(shape).slice(0, 2);
+
+        const features = [
+            ...baseFeatures.filter(f => !gone.has(f.fipsKey)),
+            ...newFeatures.filter(f => newStates.has(stateOf(f))),
+            ...formerFeatures.filter(f => formerKeys.has(f.fipsKey)),
+        ];
+
+        // Keep every old border except those between two replaced counties,
+        // then add the ones between the new areas.
+        const borders = [topojson.mesh(topo, topo.objects.counties, (a, b) =>
+            a !== b && !(gone.has(countyShapeKey(a)) && gone.has(countyShapeKey(b))))];
+        if (redraws.length) {
+            borders.push(topojson.mesh(redrawnTopo, redrawnTopo.objects.counties, (a, b) =>
+                a !== b && newStates.has(stateOf(a))));
+        }
+        if (former.length) {
+            // Shapes from different years overlap, so leave out the unused ones
+            const geometries = formerTopo.objects.counties.geometries
+                .filter(g => formerKeys.has(countyShapeKey(g)));
+            borders.push(topojson.mesh(
+                formerTopo, { type: 'GeometryCollection', geometries }, (a, b) => a !== b));
+        }
+
+        cache[cacheKey] = {
+            features,
+            countyMesh: { type: 'GeometryCollection', geometries: borders },
+        };
+        return cache[cacheKey];
+    };
 }
 
 /**
@@ -1455,9 +1573,19 @@ async function renderMap() {
     if (gen !== mapRenderGen) return;  // stale — a newer render is already pending
 
     // ── Pre-calculate values & determine scale bounds ────────────────────────────
-    const features = geo.features.features;
     const year = currentYear();
+    const { features, countyMesh } = appState.level === 'county'
+        ? geo.forYear(year)
+        : { features: geo.features.features, countyMesh: null };
     const metricMeta = METRIC_META[appState.metric];
+
+    // The selected county may not exist in this year (Fairfield County, CT has
+    // no shape or data from 2021–22 on). Deselect it rather than show a blank
+    // map with nothing to click to undo it.
+    if (appState.primaryRegion && !features.some(f => f.fipsKey === appState.primaryRegion)) {
+        appState.primaryRegion = null;
+        updateMapStatusText();
+    }
 
     // Array to hold [feature, numeric_value] tuples so we don't recalculate
     const valueTuples = [];
@@ -1826,7 +1954,7 @@ async function renderMap() {
     // County internal borders (only in county mode)
     mapLayerBorder
         .selectAll('path.county-mesh')
-        .data(appState.level === 'county' && geo.countyMesh ? [geo.countyMesh] : [])
+        .data(countyMesh ? [countyMesh] : [])
         .join('path')
         .attr('class', 'county-mesh')
         .attr('d', mapPath)

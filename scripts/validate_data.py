@@ -61,6 +61,8 @@ FILE_PAIRS: list[tuple[str, str, str, str]] = [
      "data/enriched/state_inflow/stateinflow2122_enriched.csv",   "state",  "2122"),
     ("data/original/state_inflow/stateinflow2223.csv",
      "data/enriched/state_inflow/stateinflow2223_enriched.csv",   "state",  "2223"),
+    ("data/original/state_inflow/stateinflow2324.csv",
+     "data/enriched/state_inflow/stateinflow2324_enriched.csv",   "state",  "2324"),
     # State outflow
     ("data/original/state_outflow/stateoutflow0910.csv",
      "data/enriched/state_outflow/stateoutflow0910_enriched.csv", "state",  "0910"),
@@ -90,6 +92,8 @@ FILE_PAIRS: list[tuple[str, str, str, str]] = [
      "data/enriched/state_outflow/stateoutflow2122_enriched.csv", "state",  "2122"),
     ("data/original/state_outflow/stateoutflow2223.csv",
      "data/enriched/state_outflow/stateoutflow2223_enriched.csv", "state",  "2223"),
+    ("data/original/state_outflow/stateoutflow2324.csv",
+     "data/enriched/state_outflow/stateoutflow2324_enriched.csv", "state",  "2324"),
     # County inflow
     ("data/original/county_inflow/countyinflow0910.csv",
      "data/enriched/county_inflow/countyinflow0910_enriched.csv", "county", "0910"),
@@ -119,6 +123,8 @@ FILE_PAIRS: list[tuple[str, str, str, str]] = [
      "data/enriched/county_inflow/countyinflow2122_enriched.csv", "county", "2122"),
     ("data/original/county_inflow/countyinflow2223.csv",
      "data/enriched/county_inflow/countyinflow2223_enriched.csv", "county", "2223"),
+    ("data/original/county_inflow/countyinflow2324.csv",
+     "data/enriched/county_inflow/countyinflow2324_enriched.csv", "county", "2324"),
     # County outflow
     ("data/original/county_outflow/countyoutflow0910.csv",
      "data/enriched/county_outflow/countyoutflow0910_enriched.csv", "county", "0910"),
@@ -148,6 +154,8 @@ FILE_PAIRS: list[tuple[str, str, str, str]] = [
      "data/enriched/county_outflow/countyoutflow2122_enriched.csv", "county", "2122"),
     ("data/original/county_outflow/countyoutflow2223.csv",
      "data/enriched/county_outflow/countyoutflow2223_enriched.csv", "county", "2223"),
+    ("data/original/county_outflow/countyoutflow2324.csv",
+     "data/enriched/county_outflow/countyoutflow2324_enriched.csv", "county", "2324"),
 ]
 
 # IRS pseudo-FIPS that carry no real state name — empties here are expected.

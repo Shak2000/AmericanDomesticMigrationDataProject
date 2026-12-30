@@ -2,7 +2,7 @@
 
 An interactive choropleth visualization of U.S. domestic migration patterns using
 [IRS Statistics of Income (SOI)](https://www.irs.gov/statistics/soi-tax-stats-migration-data)
-tax data spanning **33 tax years, 1990–91 through 2022–23**. Explore population, household,
+tax data spanning **34 tax years, 1990–91 through 2023–24**. Explore population, household,
 and income flows at the **state** and **county** level through a D3.js-powered map and
 time-series chart.
 
@@ -33,7 +33,7 @@ time-series chart.
 
 | Requirement | Version | Notes |
 |---|---|---|
-| **Python** | 3.10 or later | Only the standard library is used — no `pip install` required |
+| **Python** | 3.10 or later | Only the standard library is used. The one exception is `convert_legacy_xls_data.py`, which needs `pip install xlrd` (you only need that script to re-download files from before 2008–09) |
 | **A modern web browser** | Chrome, Firefox, Safari, or Edge | D3.js v7 is loaded from a CDN |
 | **A local HTTP server** | One that supports HTTP `Range` requests (see below) | Required to load the SQLite database — opening `index.html` directly with `file://` will be blocked by CORS, and servers without `Range` support (e.g. Python's `http.server`) silently corrupt county-level data |
 
@@ -65,11 +65,15 @@ IRSMigrationDataProject/
     │   ├── state_fips.csv              # Generated — do not edit manually
     │   └── county_fips.csv             # Generated — do not edit manually
     │
+    ├── geo/
+    │   ├── former-counties-10m.json    # Map shapes of areas that were gone by 2017 (see Data Notes)
+    │   └── redrawn-counties-10m.json   # Map shapes of counties redrawn since 2017 (see Data Notes)
+    │
     ├── original/
-    │   ├── state_inflow/               # stateinflow9091.csv ... 2223.csv (33 files)
-    │   ├── state_outflow/              # stateoutflow9091.csv ... 2223.csv (33 files)
-    │   ├── county_inflow/              # countyinflow9091.csv ... 2223.csv (33 files)
-    │   └── county_outflow/             # countyoutflow9091.csv ... 2223.csv (33 files)
+    │   ├── state_inflow/               # stateinflow9091.csv ... 2324.csv (34 files)
+    │   ├── state_outflow/              # stateoutflow9091.csv ... 2324.csv (34 files)
+    │   ├── county_inflow/              # countyinflow9091.csv ... 2324.csv (34 files)
+    │   └── county_outflow/             # countyoutflow9091.csv ... 2324.csv (34 files)
     │
     ├── enriched/
     │   ├── state_inflow/               # stateinflow*_enriched.csv  — generated
@@ -93,14 +97,14 @@ All scripts must be run **from the project root** (the directory containing `ind
 
 #### IRS SOI migration data → `data/original/`
 
-The 2008–09 through 2022–23 tax years are published as flat per-direction CSVs; fetch them
+The 2008–09 through 2023–24 tax years are published as flat per-direction CSVs; fetch them
 directly from [IRS SOI Migration Data](https://www.irs.gov/statistics/soi-tax-stats-migration-data):
 
 ```bash
 python scripts/download_raw_data.py
 ```
 
-This writes `stateinflow0809.csv` ... `stateinflow2223.csv` (and the `state_outflow`/
+This writes `stateinflow0809.csv` ... `stateinflow2324.csv` (and the `state_outflow`/
 `county_inflow`/`county_outflow` equivalents) into `data/original/`.
 
 Years before 2008–09 (back to 1990–91) are published in older per-state XLS workbooks (and, for
@@ -115,6 +119,9 @@ python scripts/convert_legacy_xls_data.py <year_tag>   # e.g. 9091, 9192, ..., 0
 Run it once per legacy year tag; see `LEGACY_ZIPS` in the script for the full supported list.
 No AGI (income) column exists in the original 1990–91/1991–92 files — AGI is written as `0` for
 those two years only (see [Data Notes](#data-notes)).
+
+Some of these workbooks contain typing errors, such as Colorado's 1993–94 total filed under
+Connecticut's code. The script corrects the known ones; each is explained in a comment there.
 
 #### U.S. Census geocode files → `data/fips/`
 
@@ -146,7 +153,8 @@ python scripts/parse_fips.py
 
 - `data/fips/state_fips.csv` — `fips_code`, `state_name`, `state_postal`
 - `data/fips/county_fips.csv` — `state_fips`, `county_fips`, `county_name`, `state_name`, `state_postal`
-  (combines all pre-2022 counties **plus** Connecticut's 9 planning regions from the 2025 vintage)
+  (combines all pre-2022 counties **plus** Connecticut's 9 planning regions from the 2025 vintage
+  **plus** 8 counties that were split or merged away and appear only in older IRS files)
 
 **Expected output:**
 ```
@@ -154,7 +162,7 @@ Parsing data/fips/all-geocodes-v2021.csv …
   52 state entries, 3,221 county entries
 ...
   Wrote 52 rows → data/fips/state_fips.csv
-  Wrote 3,230 rows → data/fips/county_fips.csv
+  Wrote 3,238 rows → data/fips/county_fips.csv
 ✓ Both pre-2022 and 2022+ CT geographies are present
 ```
 
@@ -196,7 +204,7 @@ n1, n2, AGI
 python scripts/validate_data.py
 ```
 
-Checks a batch of enriched files (currently 56 — not yet extended to every Phase 11 year) against
+Checks a batch of enriched files (currently 60 — not yet extended to every Phase 11 year) against
 five criteria and prints a pass/fail report:
 
 1. Row counts match raw originals
@@ -205,11 +213,13 @@ five criteria and prints a pass/fail report:
 4. All FIPS codes are correctly zero-padded
 5. All Connecticut county rows resolve to a non-empty name
 
-A clean run ends with:
+The expected result is:
 ```
-Result: 56/56 files passed all checks
-✓ All validations passed.
+Result: 60/60 files passed all checks
 ```
+
+If a file fails, the script lists it and exits with an error status. The enrichment scripts also print a
+`WARNING` for any code that is not in the FIPS lookups. Neither should happen with the current data.
 
 For a faster row-count-only check:
 ```bash
@@ -223,7 +233,9 @@ python scripts/build_sqlite_db.py
 python scripts/chunk_database.py
 ```
 
-`build_sqlite_db.py` consolidates every enriched CSV into a single indexed `data/database.sqlite`.
+`build_sqlite_db.py` consolidates every enriched CSV into a single indexed `data/database.sqlite`,
+leaving out rows whose figures the IRS withheld (see [Data Notes](#data-notes)). It also adds a small
+`counties` table for the trend charts' search boxes, listing every county with data in any year.
 `chunk_database.py` then splits it into 40MB chunks under `data/db_chunks/` and writes
 `config.json`, which the front-end's `sql.js-httpvfs` loader uses to fetch only the byte ranges
 it needs via HTTP `Range` requests (see below) rather than downloading the whole database.
@@ -261,8 +273,8 @@ Right-click `index.html` → *Open with Live Server*.
 
 | Column | Meaning |
 |---|---|
-| `y1` | Receiving geography (inflow files) / origin geography (outflow files) |
-| `y2` | Sending geography (inflow files) / destination geography (outflow files) |
+| `y1` | Origin: where the people lived in the first year of the pair |
+| `y2` | Destination: where they lived in the second year (inflow files are organized by this column, outflow files by `y1`) |
 | `n1` | Number of households |
 | `n2` | Number of individuals |
 | `AGI` | Adjusted gross income (thousands of dollars) |
@@ -271,17 +283,67 @@ Right-click `index.html` → *Open with Live Server*.
 
 | State FIPS | Meaning |
 |---|---|
+| `00` | The whole United States (national totals) |
 | `96` | Total migration — U.S. and Foreign |
 | `97` | Total migration — U.S. only |
 | `98` | Total migration — Foreign only |
 | `57` | Foreign |
 | `58` | Same-state aggregate (no label; pass-through from raw file) |
 | `59` | Different-state aggregate (no label; pass-through from raw file) |
+| `63` | Regional subtotals, county files of 1992–93 to 1994–95 only (no label; pass-through from raw file) |
+
+**Withheld figures:** to protect taxpayers' privacy, the IRS prints `-1` (or `d` in the 1990s)
+instead of small numbers. These rows stay in the CSVs but are left out of the database, so the
+county map shows "No data available" for them rather than `-1`.
+
+**Renumbered counties:** three counties got a new FIPS code without changing their boundaries:
+Dade → Miami-Dade, FL (`12025` → `12086`), Shannon → Oglala Lakota, SD (`46113` → `46102`) and Wade
+Hampton → Kusilvak, AK (`02270` → `02158`). `enrich_county_data.py` writes the current code in every
+year, so each has one continuous series.
 
 **Connecticut geography change:** Starting with the 2021–22 IRS files, Connecticut's
 8 traditional counties were replaced by 9 planning regions in the Census FIPS system.
 The unified `county_fips.csv` includes both sets of geographies so all year-ranges
-resolve correctly without any per-file handling.
+resolve correctly without any per-file handling. Their boundaries don't match, so the trend charts
+show them as separate lines: the counties up to 2020–21, the planning regions from 2021–22.
+
+**Changed counties on the map:** the base map (us-atlas) has the boundaries of 2017. For years in which
+the IRS used other areas, `script.js` swaps in their shapes from two files in `data/geo/`:
+
+- `redrawn-counties-10m.json` has the areas that changed after 2017, and `REDRAWN_COUNTIES` sets the year
+  each change takes effect: Connecticut (above), and Valdez-Cordova, AK, which became Chugach and Copper
+  River in the 2019–20 files. It was made from the Census Bureau's
+  [2022 county boundaries](https://www2.census.gov/geo/tiger/GENZ2022/shp/cb_2022_us_county_5m.zip) with the
+  same commands [us-atlas uses](https://github.com/topojson/us-atlas/blob/master/prepublish), keeping only
+  these 11 areas.
+- `former-counties-10m.json` has the areas below, which were gone by 2017, and `FORMER_COUNTIES` sets the
+  years each one is drawn. It also has the older outlines of the counties next to them. The Alaska areas
+  were put together from us-atlas shapes, cut along the boundaries in the Census Bureau's
+  [2000](https://www2.census.gov/geo/tiger/PREVGENZ/co/co00shp/co99_d00_shp.zip) and
+  [1990](https://www2.census.gov/geo/tiger/PREVGENZ/co/co90shp/co99_d90_shp.zip) files. The Virginia cities
+  come directly from those files.
+
+| Area | In the IRS files | What became of it |
+|---|---|---|
+| Skagway-Yakutat-Angoon, AK (`02231`) | 1990–91 to 1993–94 | Split into Yakutat and Skagway-Hoonah-Angoon |
+| Skagway-Hoonah-Angoon, AK (`02232`) | 1994–95 to 2006–07 | Split into Skagway and Hoonah-Angoon |
+| Prince of Wales-Outer Ketchikan, AK (`02201`) | 1990–91 to 2007–08 | Became Prince of Wales-Hyder, with parts going to Ketchikan Gateway and Wrangell |
+| Wrangell-Petersburg, AK (`02280`) | 1990–91 to 2007–08 | Split into Wrangell and Petersburg |
+| South Boston city, VA (`51780`) | 1990–91 to 1994–95 | Became part of Halifax County |
+| Clifton Forge city, VA (`51560`) | 1990–91 to 2000–01 | Became part of Alleghany County |
+| Bedford city, VA (`51515`) | 1990–91 to 2012–13 | Became part of Bedford County |
+
+**Error in the IRS's own data, corrected here:** the 2011–12 county files put most of the previous year's
+residents of Cloud, Jewell, Republic and Smith counties, KS, and some of those of Clay and Phillips, in
+Washington County, KS instead. People who never moved were therefore counted as arriving from Washington
+County: 6,113 of the 6,542 people in Cloud County's published inflow, for example.
+`enrich_county_data.py` counts them as non-movers again, which brings the inflow of all six counties back in
+line with the years on either side.
+
+Outflow can't be corrected the same way. Most people who left Cloud, Jewell, Republic or Smith that year are
+listed under Washington County, and nothing shows who left which county. The 2011–12 outflow of all five is
+therefore marked as withheld, and the app shows "No data available" for it. The files in `data/original/`
+still have the figures the IRS published.
 
 **AGI availability (1990–91 and 1991–92):** these two years' original IRS files have no AGI
 column at all. `AGI` is stored as `0` for both years rather than left blank, on the condition

@@ -29,8 +29,8 @@ Outflow files (e.g. countyoutflow2122.csv):
     only y2_state_name must be added from the lookup.
 
 Special aggregate FIPS codes used by IRS (not real geographies):
-  State-level:  96 = US+Foreign total, 97 = US total, 98 = Foreign total,
-                57 = Foreign
+  State-level:  00 = United States, 96 = US+Foreign total, 97 = US total,
+                98 = Foreign total, 57 = Foreign
   County-level: 000 = state aggregate, 001 = same-state total,
                 003 = different-state total
 These receive canonical descriptive labels so no row is left blank.
@@ -41,8 +41,10 @@ Usage
     python enrich_county_data.py                            # batch (all four)
 """
 
+import codecs
 import csv
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -85,6 +87,7 @@ BATCH_FILES: list[tuple[str, str]] = [
     ("data/original/county_inflow/countyinflow2021.csv",    "data/enriched/county_inflow/countyinflow2021_enriched.csv"),
     ("data/original/county_inflow/countyinflow2122.csv",    "data/enriched/county_inflow/countyinflow2122_enriched.csv"),
     ("data/original/county_inflow/countyinflow2223.csv",    "data/enriched/county_inflow/countyinflow2223_enriched.csv"),
+    ("data/original/county_inflow/countyinflow2324.csv",    "data/enriched/county_inflow/countyinflow2324_enriched.csv"),
     # Outflow
     ("data/original/county_outflow/countyoutflow9091.csv",  "data/enriched/county_outflow/countyoutflow9091_enriched.csv"),
     ("data/original/county_outflow/countyoutflow9192.csv",  "data/enriched/county_outflow/countyoutflow9192_enriched.csv"),
@@ -119,10 +122,12 @@ BATCH_FILES: list[tuple[str, str]] = [
     ("data/original/county_outflow/countyoutflow2021.csv",  "data/enriched/county_outflow/countyoutflow2021_enriched.csv"),
     ("data/original/county_outflow/countyoutflow2122.csv",  "data/enriched/county_outflow/countyoutflow2122_enriched.csv"),
     ("data/original/county_outflow/countyoutflow2223.csv",  "data/enriched/county_outflow/countyoutflow2223_enriched.csv"),
+    ("data/original/county_outflow/countyoutflow2324.csv",  "data/enriched/county_outflow/countyoutflow2324_enriched.csv"),
 ]
 
 # Special state-level FIPS codes not present in county_fips.csv
 SPECIAL_STATE_FIPS: dict[str, tuple[str, str]] = {
+    "00": ("US",    "United States"),
     "57": ("FR",    "Foreign"),
     "96": ("US+FO", "Total Migration-US and Foreign"),
     "97": ("US",    "Total Migration-US"),
@@ -135,6 +140,26 @@ SPECIAL_COUNTY_FIPS: dict[str, str] = {
     "001": "Total (Same State)",
     "003": "Total (Different State)",
 }
+
+# Counties that were given a new code with no change of boundary. Older rows are
+# written with the current code, so the county is one place across all years: the
+# map (which only knows the current code) can draw it, and its trend line is
+# complete. No year uses both the old and the new code.
+RENUMBERED_COUNTIES: dict[tuple[str, str], tuple[str, str]] = {
+    ("02", "270"): ("02", "158"),  # Wade Hampton → Kusilvak Census Area, AK (2015)
+    ("12", "025"): ("12", "086"),  # Dade → Miami-Dade County, FL (1997)
+    ("46", "113"): ("46", "102"),  # Shannon → Oglala Lakota County, SD (2015)
+}
+
+# Kansas in 2011-12: the IRS placed most 2011 addresses in Cloud, Jewell, Republic
+# and Smith counties, and some in Clay and Phillips, in Washington County instead.
+# People there who never moved are therefore listed as arriving from Washington
+# County: 6,113 of them in Cloud County, which gains about 400 people in the years
+# on either side. See correct_kansas().
+KANSAS_FILES = {"countyinflow1112.csv", "countyoutflow1112.csv"}
+KANSAS_WASHINGTON = ("20", "201")
+KANSAS_MOSTLY_MISPLACED = {("20", "029"), ("20", "089"), ("20", "157"), ("20", "183")}
+KANSAS_PARTLY_MISPLACED = {("20", "027"), ("20", "147")}
 
 # Standardised output schema — identical for inflow and outflow
 OUTPUT_FIELDS = [
@@ -193,7 +218,7 @@ def resolve(
     sf = raw_state_fips.strip().zfill(2)
     cf = raw_county_fips.strip().zfill(3)
 
-    # 1. Special state aggregate codes (96, 97, 98, 57)
+    # 1. Special state aggregate codes (00, 96, 97, 98, 57)
     if sf in SPECIAL_STATE_FIPS:
         postal, state_name = SPECIAL_STATE_FIPS[sf]
         county_label = SPECIAL_COUNTY_FIPS.get(cf, f"Aggregate (county {int(cf)})")
@@ -281,6 +306,66 @@ def detect_direction(fieldnames: list[str]) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Encoding detection
+# ---------------------------------------------------------------------------
+def detect_encoding(path: Path) -> str:
+    """
+    Return the encoding to read a raw IRS county file with.
+
+    Files are read as latin-1, except those starting with a UTF-8 byte-order
+    mark, as the 2023-24 files do. Reading those as latin-1 would corrupt both
+    the first column name and accented county names such as Doña Ana, NM.
+    """
+    with open(path, "rb") as fh:
+        has_bom = fh.read(len(codecs.BOM_UTF8)) == codecs.BOM_UTF8
+    return "utf-8-sig" if has_bom else "latin-1"
+
+
+# ---------------------------------------------------------------------------
+# Correction of an error in the IRS files
+# ---------------------------------------------------------------------------
+def correct_kansas(rows: list[dict[str, str]], direction: str) -> None:
+    """
+    Undo the misplaced Kansas addresses in the rows of a KANSAS_FILES file.
+
+    "Movers" from Washington County to a misplaced county are added to that
+    county's non-movers and taken out of its inflow. This brings both back in
+    line with 2010-11 and 2012-13: 7,364 non-movers in Cloud County, for
+    example, against 7,393 and 7,390.
+
+    The outflow of the five counties can't be repaired. Most people who left one
+    of them are listed under Washington County, and nothing says who left which
+    county. Those rows are marked as withheld (-1), so the app reports no data
+    for them. The statewide rows, which the app doesn't use, stay as they are.
+    """
+    def county(row: dict[str, str], side: str) -> tuple[str, str]:
+        return row[f"{side}_statefips"].zfill(2), row[f"{side}_countyfips"].zfill(3)
+
+    def add(row: dict[str, str], other: dict[str, str], sign: int = 1) -> None:
+        for column in ("n1", "n2", "agi"):
+            row[column] = str(int(row[column]) + sign * int(other[column]))
+
+    stayed_put = KANSAS_MOSTLY_MISPLACED | KANSAS_PARTLY_MISPLACED
+    outflow_unknown = KANSAS_MOSTLY_MISPLACED | {KANSAS_WASHINGTON}
+    by_pair = {(county(row, "y1"), county(row, "y2")): row for row in rows}
+
+    for (origin, destination), row in by_pair.items():
+        if origin == KANSAS_WASHINGTON and destination in stayed_put:
+            if direction == "inflow":
+                # US and foreign, US, and same-state totals
+                for total in (("96", "000"), ("97", "000"), ("97", "001")):
+                    add(by_pair[total, destination], row, sign=-1)
+            non_movers = by_pair.get((destination, destination))
+            if non_movers is None:
+                # Republic County has no such row, so this one becomes it
+                row["y1_countyfips"] = destination[1]
+                continue
+            add(non_movers, row)
+        if origin in outflow_unknown and destination != origin:
+            row.update(n1="-1", n2="-1", agi="-1")
+
+
+# ---------------------------------------------------------------------------
 # Core enrichment
 # ---------------------------------------------------------------------------
 def enrich(
@@ -305,7 +390,7 @@ def enrich(
     rows_written = 0
 
     with (
-        open(input_path, newline="", encoding="latin-1") as fh_in,
+        open(input_path, newline="", encoding=detect_encoding(input_path)) as fh_in,
         open(output_path, "w", newline="", encoding="utf-8") as fh_out,
     ):
         reader = csv.DictReader(fh_in)
@@ -321,7 +406,12 @@ def enrich(
         writer = csv.DictWriter(fh_out, fieldnames=OUTPUT_FIELDS)
         writer.writeheader()
 
-        for raw_row in reader:
+        rows: Iterable[dict[str, str]] = reader
+        if input_path.name in KANSAS_FILES:
+            rows = list(reader)
+            correct_kansas(rows, direction)
+
+        for raw_row in rows:
             # Normalize legacy column names to the standard y1/y2 format
             row = normalize_legacy_county_row(raw_row, direction) if legacy else raw_row
 
@@ -331,7 +421,10 @@ def enrich(
             y2_cf = row["y2_countyfips"].strip().zfill(3)
             y1_sf = row["y1_statefips"].strip().zfill(2)
             y1_cf = row["y1_countyfips"].strip().zfill(3)
-            
+
+            y2_sf, y2_cf = RENUMBERED_COUNTIES.get((y2_sf, y2_cf), (y2_sf, y2_cf))
+            y1_sf, y1_cf = RENUMBERED_COUNTIES.get((y1_sf, y1_cf), (y1_sf, y1_cf))
+
             # MATHEMATICAL IDENTIFIER FOR NON-MIGRANTS
             is_non_migrant = (
                 y1_sf == y2_sf and 
@@ -345,7 +438,7 @@ def enrich(
                 y2_state, y2_state_name, y2_county_name = resolve(
                     y2_sf, y2_cf, county_lookup, state_lookup
                 )
-                y1_state = row.get("y1_state", "")
+                y1_state = row.get("y1_state", "").upper()  # "Ca" in 1990-95 files
                 y1_raw_county = row.get("y1_countyname", "")
                 
                 # FORCE non-migrant label, or fallback to preserving special totals/lookups
@@ -371,7 +464,7 @@ def enrich(
                 y1_state, y1_state_name, y1_county_name = resolve(
                     y1_sf, y1_cf, county_lookup, state_lookup
                 )
-                y2_state = row.get("y2_state", "")
+                y2_state = row.get("y2_state", "").upper()  # "Ca" in 1990-95 files
                 y2_raw_county = row.get("y2_countyname", "")
                 
                 # FORCE non-migrant label, or fallback to preserving special totals/lookups

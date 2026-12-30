@@ -115,6 +115,15 @@ LEGACY_TXT_COUNTY_YEARS = {"9192", "9091"}
 # depends on the year/file. Join the whole header row before matching.
 TO_FROM_RE = re.compile(r"(TO|FROM):\s*(\d+)-", re.IGNORECASE)
 
+# Every code that can identify a state workbook: the 50 states + DC, plus the
+# national (00) and foreign (57) workbooks. Any other code is an IRS typo.
+STATE_WORKBOOK_FIPS = (
+    {f"{n:02d}" for n in range(1, 57)} - {"03", "07", "14", "43", "52"}
+) | {"00", "57"}
+
+# Name of the lump-sum row in the years that have no 96/97/98 rows.
+TOTAL_FLOW_NAMES = ("total inflow", "total outflow")
+
 
 def fetch_zip(url: str) -> zipfile.ZipFile:
     print(f"  Downloading {url} …")
@@ -134,7 +143,9 @@ def cell_fips(value, width: int) -> str:
 def cell_int(value) -> str:
     if isinstance(value, float):
         value = int(round(value))
-    return str(value)
+    # "r      3426" is a revised figure (12 Idaho counties, 1998-99). The "d"
+    # used for withheld figures has no number after it and is left alone.
+    return re.sub(r"^r\s+(?=\d)", "", str(value))
 
 
 # ---------------------------------------------------------------------------
@@ -182,27 +193,36 @@ def parse_state_workbook(raw_bytes: bytes) -> tuple[str, str, list[dict]]:
     else:
         raise ValueError(f"Could not parse header row: {header_row!r}")
 
-    # The state's own FIPS is read from its self-referential row (a
-    # "Non-Migrants" row, or — in years using the "Total Inflow"/"Total
-    # Outflow" aggregate convention — that row itself, which is always
-    # self-to-self) rather than trusting the header text, which has been
-    # wrong more than once: some files omit the "TO: NN-STATE" FIPS entirely
-    # (e.g. New Hampshire, 1998-99 outflow), at least one has a stale
-    # copy-pasted FIPS from a different state's template (New Jersey,
-    # 1997-98 inflow: header reads "TO: 12-FLORIDA 34-NEW JERSEY" — 12 is
-    # Florida's FIPS, not New Jersey's), and at least one state simply lacks
-    # a "Non-Migrants" row at all (Alaska, 1993-94 outflow — only its "Total
-    # Outflow" row is present). A self-referential row can't be corrupted by
-    # any of these, so it's the authoritative source whenever one exists.
-    fixed_fips = None
+    # The state's own FIPS is read from its self-referential rows (the
+    # "Non-Migrants" row and — in years using the "Total Inflow"/"Total
+    # Outflow" aggregate convention — that row, which is also self-to-self)
+    # rather than from the header text, which has been wrong more than once:
+    # some files omit the "TO: NN-STATE" FIPS entirely (e.g. New Hampshire,
+    # 1998-99 outflow), and at least one has a stale copy-pasted FIPS from a
+    # different state's template (New Jersey, 1997-98 inflow: header reads
+    # "TO: 12-FLORIDA 34-NEW JERSEY" — 12 is Florida's FIPS, not New Jersey's).
+    #
+    # The "Non-Migrants" row comes first because the 1993-94 total row carries
+    # another state's code, or no state's, for Colorado inflow (09),
+    # Connecticut inflow (63) and Hawaii in both directions (14). The total
+    # row is the fallback for two 1993-94 outflow files: Alaska's has no
+    # "Non-Migrants" row, and the one in Vermont's is coded 63.
+    own_codes: dict[str, str] = {}
     for r in range(data_start, sh.nrows):
         row_vals = sh.row_values(r)
         if len(row_vals) <= 2:
             continue
-        name_lower = str(row_vals[2]).lower()
-        if "non-migrant" in name_lower or name_lower in ("total inflow", "total outflow"):
-            fixed_fips = cell_fips(row_vals[0], 2)
-            break
+        name_lower = str(row_vals[2]).strip().lower()
+        if "non-migrant" in name_lower:
+            row_kind = "non-migrants"
+        elif name_lower in TOTAL_FLOW_NAMES:
+            row_kind = "total"
+        else:
+            continue
+        code = cell_fips(row_vals[0], 2)
+        if code in STATE_WORKBOOK_FIPS:
+            own_codes.setdefault(row_kind, code)
+    fixed_fips = own_codes.get("non-migrants") or own_codes.get("total")
     if fixed_fips is None:
         if not m:
             raise ValueError(f"Could not recover FIPS for headerless workbook (no self-referential row found)")
@@ -210,18 +230,21 @@ def parse_state_workbook(raw_bytes: bytes) -> tuple[str, str, list[dict]]:
 
     rows = []
     for r in range(data_start, sh.nrows):
-        row_vals = sh.row_values(r)
-        if not any(str(v).strip() for v in row_vals):
+        # Skips blank rows and the footer some years end with ("INTERNAL
+        # REVENUE SERVICE" / "STATISTICS OF INCOME"), which has no counts.
+        if sh.cell_type(r, 3) != xlrd.XL_CELL_NUMBER:
             continue
+        row_vals = sh.row_values(r)
         other_fips = cell_fips(row_vals[0], 2)
         abbrv = str(row_vals[1]).strip()
         name = str(row_vals[2]).strip()
+        name_lower = name.lower()
         n1 = cell_int(row_vals[3])
         n2 = cell_int(row_vals[4])
         agi = cell_int(row_vals[5])
 
-        # 1994-95 uses a different aggregation convention than every other
-        # year: instead of separate "Total Mig - US & For" / "US" / "Foreign"
+        # 1993-94 and 1994-95 use a different aggregation convention than other
+        # years: instead of separate "Total Mig - US & For" / "US" / "Foreign"
         # rows keyed by the standard 96/97/98 codes, there's a single lump
         # "Total Inflow"/"Total Outflow" row, self-referential (origin FIPS
         # == the state's own FIPS) rather than using an aggregate code at
@@ -230,8 +253,12 @@ def parse_state_workbook(raw_bytes: bytes) -> tuple[str, str, list[dict]]:
         # any "Total Migration-US and Foreign" label — the default Population
         # metric would be blank for every state this year. Rewrite it to the
         # standard 96 aggregate code; enrich_state_data.py's FIPS-based
-        # lookup then labels it correctly on its own.
-        if other_fips == fixed_fips and name.lower() in ("total inflow", "total outflow"):
+        # lookup then labels it correctly on its own. The row is recognized by
+        # name alone, since its code is not always the state's own (see above).
+        #
+        # Alabama's 1995-96 outflow file has the same total under its usual
+        # name, but with a stray "TO:" typed over the 96.
+        if name_lower in TOTAL_FLOW_NAMES or name_lower.endswith("total mig - us & for"):
             other_fips = "96"
 
         # 1992-93 uses yet another aggregate marker for the same kind of row:
@@ -240,6 +267,10 @@ def parse_state_workbook(raw_bytes: bytes) -> tuple[str, str, list[dict]]:
         # own name rather than "Total Inflow"/"Total Outflow". Same fix.
         if other_fips == "63" and abbrv.upper() == "XX":
             other_fips = "96"
+
+        # Always self-to-self, whatever code was typed (Vermont, see above).
+        if "non-migrant" in name_lower:
+            other_fips = fixed_fips
 
         if direction == "inflow":
             rows.append({
@@ -345,6 +376,14 @@ def convert_state_zip(zf: zipfile.ZipFile, year: str, out_dir: Path) -> None:
             continue  # duplicate/typo-named file for a state already processed
         target[fixed_fips] = rows
 
+    # Alaska's 1993-94 outflow workbook has no "Non-Migrants" row. The people
+    # who stayed put are the same in both directions (the two rows are equal
+    # for every other state and year), so reuse the one from its inflow file.
+    for fips, rows in outflow_rows.items():
+        if not any(row["State_Code_Dest"] == fips for row in rows):
+            rows.extend(row for row in inflow_rows.get(fips, [])
+                        if row["State_Code_Origin"] == fips)
+
     inflow_fields = ["State_Code_Dest", "County_Code_Dest", "State_Code_Origin",
                       "County_Code_Origin", "State_Abbrv", "State_Name",
                       "Return_Num", "Exmpt_Num", "Aggr_AGI"]
@@ -438,8 +477,15 @@ def parse_county_workbook(raw_bytes: bytes, direction: str) -> tuple[str, list[d
         else:
             col0 = fixed_fips
 
+        own_cf = cell_fips(row_vals[1], 3)
         other_sf = cell_fips(row_vals[2], 2)
         other_cf = cell_fips(row_vals[3], 3)
+
+        # Statewide totals ("Total Mig - US & For", with no county name) belong
+        # to county 000. One in Illinois's 2003-04 inflow file has the code of
+        # Cass County (017), which would be shown with the whole state's total.
+        if str(row_vals[5]).strip().lower().startswith("total mig"):
+            own_cf = "000"
 
         # 1994-95's county-level "Total Inflow"/"Total Outflow" aggregate row
         # (the county-level counterpart of the state-level quirk above) uses
@@ -449,9 +495,16 @@ def parse_county_workbook(raw_bytes: bytes, direction: str) -> tuple[str, list[d
         if other_sf == "00":
             other_sf, other_cf = "96", "000"
 
+        # 1992-93 through 1994-95 put each county's non-movers under 63/050
+        # ("County Non-Migrant") instead of the county's own code. Left as-is,
+        # they would be missing from the county's population, which every rate
+        # is divided by. The other 63/0xx rows are regional subtotals.
+        if (other_sf, other_cf) == ("63", "050"):
+            other_sf, other_cf = col0, own_cf
+
         rows.append({
             fields[0]: col0,
-            fields[1]: cell_fips(row_vals[1], 3),
+            fields[1]: own_cf,
             fields[2]: other_sf,
             fields[3]: other_cf,
             fields[4]: str(row_vals[4]).strip(),
@@ -626,6 +679,13 @@ def convert_county_zip(zf: zipfile.ZipFile, year: str, out_dir: Path) -> None:
         for row in rows:
             key = (row[fields[0]], row[fields[1]], row[fields[2]], row[fields[3]])
             target.setdefault(key, row)  # first occurrence wins; later duplicates ignored
+
+    # Same gap as Alaska's in convert_state_zip: Delaware County, IA has no
+    # "Non-Migrants" row in the 1995-96 outflow file, so reuse the inflow one.
+    for key, row in inflow_rows.items():
+        sf, cf, other_sf, other_cf = key
+        if (sf, cf) == (other_sf, other_cf) and (sf, cf, "96", "000") in outflow_rows:
+            outflow_rows.setdefault(key, row)
 
     write_csv(out_dir / "county_inflow" / f"countyinflow{year}.csv", COUNTY_INFLOW_FIELDS,
                list(inflow_rows.values()))

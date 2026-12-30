@@ -73,6 +73,7 @@ BATCH_FILES: list[tuple[str, str]] = [
     ("data/original/state_inflow/stateinflow2021.csv",    "data/enriched/state_inflow/stateinflow2021_enriched.csv"),
     ("data/original/state_inflow/stateinflow2122.csv",    "data/enriched/state_inflow/stateinflow2122_enriched.csv"),
     ("data/original/state_inflow/stateinflow2223.csv",    "data/enriched/state_inflow/stateinflow2223_enriched.csv"),
+    ("data/original/state_inflow/stateinflow2324.csv",    "data/enriched/state_inflow/stateinflow2324_enriched.csv"),
     # Outflow
     ("data/original/state_outflow/stateoutflow9091.csv",  "data/enriched/state_outflow/stateoutflow9091_enriched.csv"),
     ("data/original/state_outflow/stateoutflow9192.csv",  "data/enriched/state_outflow/stateoutflow9192_enriched.csv"),
@@ -107,10 +108,12 @@ BATCH_FILES: list[tuple[str, str]] = [
     ("data/original/state_outflow/stateoutflow2021.csv",  "data/enriched/state_outflow/stateoutflow2021_enriched.csv"),
     ("data/original/state_outflow/stateoutflow2122.csv",  "data/enriched/state_outflow/stateoutflow2122_enriched.csv"),
     ("data/original/state_outflow/stateoutflow2223.csv",  "data/enriched/state_outflow/stateoutflow2223_enriched.csv"),
+    ("data/original/state_outflow/stateoutflow2324.csv",  "data/enriched/state_outflow/stateoutflow2324_enriched.csv"),
 ]
 
 # Special FIPS codes not present in state_fips.csv
 SPECIAL_FIPS: dict[str, tuple[str, str]] = {
+    "00": ("US",    "United States"),
     "57": ("FR",    "Foreign"),
     "96": ("US+FO", "Total Migration-US and Foreign"),
     "97": ("US",    "Total Migration-US"),
@@ -239,7 +242,10 @@ def enrich(
     rows_written = 0
 
     with (
-        open(input_path, newline="", encoding="utf-8") as fh_in,
+        # utf-8-sig drops the byte-order mark the IRS puts at the start of the
+        # 2023-24 files (it would otherwise corrupt the first column name) and
+        # reads every earlier file exactly as plain utf-8 does.
+        open(input_path, newline="", encoding="utf-8-sig") as fh_in,
         open(output_path, "w", newline="", encoding="utf-8") as fh_out,
     ):
         reader = csv.DictReader(fh_in)
@@ -267,7 +273,12 @@ def enrich(
             # Derive both sides from lookup (clean, consistent values)
             y2_state, y2_state_name = get_state_info(y2_sf, lookup)
             y1_state, y1_state_name = get_state_info(y1_sf, lookup)
-            
+
+            # A code the lookup doesn't know is a typo or a new IRS convention
+            for side, sf in (("y2", y2_sf), ("y1", y1_sf)):
+                if sf not in lookup:
+                    missing.add((side, sf))
+
             # MATHEMATICAL IDENTIFIER FOR NON-MIGRANTS
             is_non_migrant = (y1_sf == y2_sf and y1_sf not in SPECIAL_FIPS)
 

@@ -54,6 +54,23 @@ CREATE TABLE IF NOT EXISTS county_flows (
 );
 """
 
+# Every county with data in any year, for the search boxes of the trend charts.
+# (The browser can't look this up in county_flows without reading most of it.)
+COUNTIES_TABLE = """
+CREATE TABLE counties AS
+SELECT DISTINCT
+    y1_statefips AS statefips,
+    y1_countyfips AS countyfips,
+    y1_state AS state,
+    y1_state_name AS state_name,
+    y1_county_name AS county_name
+FROM county_flows
+WHERE direction = 'outflow'
+    AND y1_statefips BETWEEN '01' AND '56' -- not the IRS's aggregate codes
+    AND y1_countyfips != '000'
+ORDER BY statefips, countyfips;
+"""
+
 def extract_metadata(filename: str) -> tuple[str, str, str]:
     """Extracts (level, direction, year) from a filename.
     E.g., stateinflow2122_enriched.csv -> ('state', 'inflow', '2122')
@@ -62,6 +79,11 @@ def extract_metadata(filename: str) -> tuple[str, str, str]:
     if not match:
         raise ValueError(f"Could not parse filename: {filename}")
     return match.groups()
+
+# What the IRS prints instead of a figure it withholds to protect privacy ("d"
+# in the 1990s). Those rows are left out, so the app reports no data for them
+# instead of showing the -1 as a number of people.
+WITHHELD = {"-1", "d"}
 
 def parse_int(val: str) -> int:
     try:
@@ -84,6 +106,8 @@ def insert_file(cursor: sqlite3.Cursor, filepath: Path, level: str, direction: s
             """
             batch = []
             for row in reader:
+                if row["n1"].strip() in WITHHELD:
+                    continue
                 batch.append((
                     year, direction,
                     row["y2_state"], row["y2_state_name"], row["y2_statefips"],
@@ -101,6 +125,8 @@ def insert_file(cursor: sqlite3.Cursor, filepath: Path, level: str, direction: s
             """
             batch = []
             for row in reader:
+                if row["n1"].strip() in WITHHELD:
+                    continue
                 batch.append((
                     year, direction,
                     row["y2_state"], row["y2_state_name"], row["y2_statefips"], row["y2_countyfips"], row["y2_county_name"],
@@ -144,7 +170,10 @@ def main():
                 total_files += 1
                 total_rows += n
     
-    print("\nCreating indexes...")
+    print("\nListing counties...")
+    cursor.execute(COUNTIES_TABLE)
+
+    print("Creating indexes...")
     # Add indexes for fast querying by the frontend
     cursor.execute("CREATE INDEX idx_state_year_dir ON state_flows(year, direction)")
     cursor.execute("CREATE INDEX idx_state_y2 ON state_flows(y2_statefips)")

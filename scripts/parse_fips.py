@@ -13,6 +13,8 @@ that downstream scripts use to enrich IRS migration data:
                            AND planning regions (09130–09190, from v2025) are BOTH
                            included so that 2021-22 and 2022-23 IRS data rows can each
                            find their respective geography in a single lookup.
+                         • Counties that were split or merged away before 2021 and
+                           appear only in older IRS files (see RETIRED_COUNTIES).
                        columns: state_fips, county_fips, county_name, state_name,
                                 state_postal
 
@@ -97,6 +99,24 @@ SUMMARY_COUNTY = "050"
 
 # Connecticut state FIPS (zero-padded 2-digit)
 CT_FIPS = "09"
+
+# Counties in older IRS files that were later split up or merged into a
+# neighbour, so neither geocode CSV lists them. Names and dates are from
+# https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.html
+#
+# Counties that only got a new code (such as Dade → Miami-Dade) don't belong
+# here: enrich_county_data.py converts those to the current code.
+RETIRED_COUNTIES: list[tuple[str, str, str]] = [
+    # (state_fips, county_fips, county_name)
+    ("02", "201", "Prince of Wales-Outer Ketchikan Census Area"),  # split 2008
+    ("02", "231", "Skagway-Yakutat-Angoon Census Area"),           # split 1992
+    ("02", "232", "Skagway-Hoonah-Angoon Census Area"),            # split 2007
+    ("02", "261", "Valdez-Cordova Census Area"),                   # split 2019
+    ("02", "280", "Wrangell-Petersburg Census Area"),              # split 2008
+    ("51", "515", "Bedford city"),         # part of Bedford County since 2013
+    ("51", "560", "Clifton Forge city"),   # part of Alleghany County since 2001
+    ("51", "780", "South Boston city"),    # part of Halifax County since 1995
+]
 
 # The two geocode CSVs have slightly different header names for one column.
 _FIELD_ALIASES: dict[str, str] = {
@@ -193,6 +213,7 @@ def build_unified_county(
       Both sets are needed because IRS data files for 2021-22 reference the
       old county codes while 2022-23 files reference the new planning-region
       codes.
+    • Add RETIRED_COUNTIES, which neither vintage lists.
 
     Deduplication is performed on (state_fips, county_fips) so that if any
     non-CT row somehow differs between vintages, the 2021 version wins.
@@ -215,6 +236,23 @@ def build_unified_county(
         if key not in seen:
             seen.add(key)
             unified.append(row)
+
+    # 3. Add counties that only older IRS files refer to
+    state_info = {r["state_fips"]: (r["state_name"], r["state_postal"]) for r in rows_2021}
+    for state_fips, county_fips, county_name in RETIRED_COUNTIES:
+        key = (state_fips, county_fips)
+        if key not in seen:
+            seen.add(key)
+            state_name, state_postal = state_info[state_fips]
+            unified.append(
+                {
+                    "state_fips":   state_fips,
+                    "county_fips":  county_fips,
+                    "county_name":  county_name,
+                    "state_name":   state_name,
+                    "state_postal": state_postal,
+                }
+            )
 
     return unified
 

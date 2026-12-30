@@ -8,7 +8,7 @@
   <!-- SEO -->
   <title>American Domestic Migration Data Project</title>
   <meta name="description" content="Interactive visualization of U.S. domestic migration patterns using IRS
-                 Statistics of Income (SOI) tax data from 2007 to 2023. Explore population,
+                 Statistics of Income (SOI) tax data from 1990 to 2024. Explore population,
                  household, and income flows at the state and county level." />
 
   <!-- Google Fonts: Inter -->
@@ -57,7 +57,7 @@
       <div id="year-control" class="control-group top-year-control">
         <label for="year-slider" class="control-label">Year: <span id="year-display"></span></label>
         <div class="slider-track-container">
-          <input type="range" id="year-slider" min="0" max="32" value="32" aria-label="Select domestic migration year">
+          <input type="range" id="year-slider" min="0" max="33" value="33" aria-label="Select domestic migration year">
           <div class="slider-ticks" aria-hidden="true">
             <div class="tick"><span class="tick-label">1990-<br>1991</span></div>
             <div class="tick"><span class="tick-label">1991-<br>1992</span></div>
@@ -92,6 +92,7 @@
             <div class="tick"><span class="tick-label">2020-<br>2021</span></div>
             <div class="tick"><span class="tick-label">2021-<br>2022</span></div>
             <div class="tick"><span class="tick-label">2022-<br>2023</span></div>
+            <div class="tick"><span class="tick-label">2023-<br>2024</span></div>
           </div>
         </div>
       </div>
@@ -450,7 +451,7 @@
             </p>
             <ul>
               <li><strong>Level</strong> — switch between <em>State</em> and <em>County</em> granularity.</li>
-              <li><strong>Year</strong> — drag the slider to view any tax year from 2007–2008 through 2022–2023.</li>
+              <li><strong>Year</strong> — drag the slider to view any tax year from 1990–1991 through 2023–2024.</li>
               <li><strong>Category &amp; Statistic</strong> — choose a data category (Population, Households, or AGI)
                 and then pick a specific statistic within that category.</li>
               <li><strong>Zoom / Pan</strong> — zoom in and pan horizontally or vertically to focus on a specific
